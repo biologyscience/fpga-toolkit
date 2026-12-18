@@ -1,0 +1,10 @@
+.git/**
+.vscode/**
+media/**
+node_modules/**
+react/**
+src/**
+test/**
+package-lock.json
+tsconfig.json
+*.vsix

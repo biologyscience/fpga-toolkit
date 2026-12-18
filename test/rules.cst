@@ -1,0 +1,7 @@
+IO_LOC "clk" 52;
+IO_LOC "led[5]" 10;
+IO_LOC "led[4]" 11;
+IO_LOC "led[3]" 13;
+IO_LOC "led[2]" 14;
+IO_LOC "led[1]" 15;
+IO_LOC "led[0]" 16;
