@@ -1,6 +1,8 @@
 import * as vscode from 'vscode';
 import * as path from 'path';
-import { readFileSync } from 'fs';
+import { spawn, type ChildProcessWithoutNullStreams } from 'child_process';
+import { createInterface } from 'readline';
+import { existsSync, promises as fs, readFileSync } from 'fs';
 
 interface DashboardState {
   projectFolder: string;
@@ -15,25 +17,42 @@ interface WebviewMessage {
   type: string;
   enabled?: boolean;
   file?: string;
-  path?: string;
   flash?: boolean;
   watch?: boolean;
 }
 
+interface ProjectFiles {
+  sourceFiles: vscode.Uri[];
+  constraintFiles: vscode.Uri[];
+}
+
 export function activate(context: vscode.ExtensionContext): void {
+  let dashboard: Dashboard | undefined;
   context.subscriptions.push(
-    vscode.commands.registerCommand('fpgaToolkit.openDashboard', () => {
+    vscode.commands.registerCommand('fpgaToolkit.openDashboard', async () => {
+      const activeFile = vscode.window.activeTextEditor?.document.uri;
+      if (dashboard) {
+        await dashboard.revealFor(activeFile);
+        return;
+      }
+
       const panel = vscode.window.createWebviewPanel(
         'fpgaToolkitDashboard',
         'FPGA Toolkit',
-        vscode.ViewColumn.One,
+        vscode.ViewColumn.Beside,
         {
           enableScripts: true,
           localResourceRoots: [vscode.Uri.joinPath(context.extensionUri, 'out', 'react')]
         }
       );
 
-      const state = new Dashboard(context, panel);
+      let state: Dashboard;
+      state = new Dashboard(context, panel, activeFile, () => {
+        if (dashboard === state) {
+          dashboard = undefined;
+        }
+      });
+      dashboard = state;
       context.subscriptions.push(state);
     })
   );
@@ -44,22 +63,34 @@ class Dashboard implements vscode.Disposable {
   private readonly watcherDisposables: vscode.Disposable[] = [];
   private projectFolder: string;
   private ossCadSuiteFolder: string;
+  private preferredSourceFile: string;
+  private preferredConstraintFile: string;
   private flashEnabled = false;
   private watchFilesEnabled = false;
   private panelDisposed = false;
+  private disposed = false;
+  private projectUpdateId = 0;
+  private activeProcess: ChildProcessWithoutNullStreams | undefined;
+  private commandProcessReady: Promise<ChildProcessWithoutNullStreams> | undefined;
+  private pendingCommand:
+    | { marker: string; resolve: (exitCode: number) => void; reject: (error: Error) => void }
+    | undefined;
+  private commandId = 0;
+  private commandQueue: Promise<void> = Promise.resolve();
 
   constructor(
     private readonly context: vscode.ExtensionContext,
-    private readonly panel: vscode.WebviewPanel
+    private readonly panel: vscode.WebviewPanel,
+    activeFile: vscode.Uri | undefined,
+    private readonly onDispose: () => void
   ) {
     const config = vscode.workspace.getConfiguration('fpgaToolkit');
-    this.projectFolder =
-      context.workspaceState.get<string>('projectFolder') ??
-      vscode.workspace.workspaceFolders?.[0]?.uri.fsPath ??
-      '';
+    this.projectFolder = '';
     this.ossCadSuiteFolder =
       context.workspaceState.get<string>('ossCadSuiteFolder') ??
       config.get<string>('ossCadSuitePath', '');
+    this.preferredSourceFile = '';
+    this.preferredConstraintFile = '';
 
     panel.webview.html = this.getHtml();
     this.disposables.push(
@@ -71,13 +102,32 @@ class Dashboard implements vscode.Disposable {
         this.dispose();
       })
     );
-    void this.refreshFiles();
+    void this.updateProjectFor(activeFile);
   }
 
   dispose(): void {
+    if (this.disposed) {
+      return;
+    }
+    this.disposed = true;
+    this.panelDisposed = true;
+    this.activeProcess?.stdin.end();
+    this.activeProcess = undefined;
+    this.commandProcessReady = undefined;
+    this.pendingCommand?.reject(new Error('Dashboard was closed.'));
+    this.pendingCommand = undefined;
     this.disposeWatchers();
     for (const disposable of this.disposables) {
       disposable.dispose();
+    }
+    this.onDispose();
+  }
+
+  async revealFor(activeFile?: vscode.Uri): Promise<void> {
+    this.panel.reveal(vscode.ViewColumn.Beside);
+    const extension = activeFile ? path.extname(activeFile.fsPath).toLowerCase() : '';
+    if (extension === '.v' || extension === '.cst') {
+      await this.updateProjectFor(activeFile);
     }
   }
 
@@ -88,19 +138,8 @@ class Dashboard implements vscode.Disposable {
         this.setWatching(Boolean(message.watch));
         await this.refreshFiles();
         break;
-      case 'browseProject':
-        await this.browseFolder('Select Project Folder', this.projectFolder, 'project');
-        break;
       case 'browseOss':
-        await this.browseFolder('Select OSS CAD Suite Folder', this.ossCadSuiteFolder, 'oss');
-        break;
-      case 'setProjectFolder':
-        this.projectFolder = message.path ?? '';
-        await this.context.workspaceState.update('projectFolder', this.projectFolder);
-        if (this.watchFilesEnabled) {
-          this.setWatching(true);
-        }
-        await this.refreshFiles();
+        await this.browseOssFolder();
         break;
       case 'watchFiles':
         this.setWatching(Boolean(message.enabled));
@@ -109,13 +148,13 @@ class Dashboard implements vscode.Disposable {
         this.flashEnabled = Boolean(message.enabled);
         break;
       case 'softReset':
-        this.runConfiguredCommand('softResetCommand', 'Soft Reset');
+        this.queueConfiguredCommand('softResetCommand', 'Soft Reset');
         break;
       case 'build':
-        this.runConfiguredCommand('buildCommand', 'Build');
+        this.queueConfiguredCommand('buildCommand', 'Build');
         break;
       case 'buildAndUpload':
-        this.runConfiguredCommand('buildAndUploadCommand', 'Build & Upload');
+        this.queueConfiguredCommand('buildAndUploadCommand', 'Build & Upload');
         break;
       case 'openFile':
         if (message.file) {
@@ -133,44 +172,91 @@ class Dashboard implements vscode.Disposable {
     }
   }
 
-  private async browseFolder(title: string, currentPath: string, kind: 'project' | 'oss'): Promise<void> {
-    const defaultUri = currentPath ? vscode.Uri.file(currentPath) : undefined;
+  private async browseOssFolder(): Promise<void> {
+    const defaultUri = this.ossCadSuiteFolder ? vscode.Uri.file(this.ossCadSuiteFolder) : undefined;
     const selected = await vscode.window.showOpenDialog({
       canSelectFiles: false,
       canSelectFolders: true,
       canSelectMany: false,
       defaultUri,
       openLabel: 'Select Folder',
-      title
+      title: 'Select OSS CAD Suite Folder'
     });
     if (!selected?.[0]) {
       return;
     }
 
-    if (kind === 'project') {
-      this.projectFolder = selected[0].fsPath;
-      await this.context.workspaceState.update('projectFolder', this.projectFolder);
-      if (this.watchFilesEnabled) {
-        this.setWatching(true);
-      }
-    } else {
-      this.ossCadSuiteFolder = selected[0].fsPath;
-      await this.context.workspaceState.update('ossCadSuiteFolder', this.ossCadSuiteFolder);
-    }
+    this.ossCadSuiteFolder = selected[0].fsPath;
+    await this.context.workspaceState.update('ossCadSuiteFolder', this.ossCadSuiteFolder);
     await this.refreshFiles();
+  }
+
+  private async updateProjectFor(activeFile?: vscode.Uri): Promise<void> {
+    const extension = activeFile ? path.extname(activeFile.fsPath).toLowerCase() : '';
+    this.preferredSourceFile = extension === '.v' ? activeFile?.fsPath ?? '' : '';
+    this.preferredConstraintFile = extension === '.cst' ? activeFile?.fsPath ?? '' : '';
+    const updateId = ++this.projectUpdateId;
+    const projectFolder = await this.inferProjectFolder(activeFile);
+    if (this.panelDisposed || updateId !== this.projectUpdateId) {
+      return;
+    }
+    this.projectFolder = projectFolder;
+    await this.refreshFiles();
+  }
+
+  private async inferProjectFolder(activeFile?: vscode.Uri): Promise<string> {
+    const activePath = activeFile?.fsPath;
+    const activeExtension = activePath ? path.extname(activePath).toLowerCase() : '';
+    const activeFolder =
+      activePath && (activeExtension === '.v' || activeExtension === '.cst')
+        ? path.dirname(activePath)
+        : '';
+
+    if (activeFolder) {
+      const activeFiles = await this.findProjectFiles(activeFolder);
+      if (activeFiles.sourceFiles.length > 0 && activeFiles.constraintFiles.length > 0) {
+        return activeFolder;
+      }
+    }
+
+    const workspaceFiles = await this.findProjectFiles();
+    const constraintFolders = new Set(
+      workspaceFiles.constraintFiles.map(file => path.resolve(path.dirname(file.fsPath)))
+    );
+    const projectFolders = Array.from(new Set(
+      workspaceFiles.sourceFiles
+        .map(file => path.resolve(path.dirname(file.fsPath)))
+        .filter(folder => constraintFolders.has(folder))
+    ));
+
+    return projectFolders.length === 1 ? projectFolders[0] : '';
+  }
+
+  private async findProjectFiles(folder?: string): Promise<ProjectFiles> {
+    const sourcePattern = folder
+      ? new vscode.RelativePattern(vscode.Uri.file(folder), '*.v')
+      : '**/*.v';
+    const constraintPattern = folder
+      ? new vscode.RelativePattern(vscode.Uri.file(folder), '*.cst')
+      : '**/*.cst';
+    const exclude = '**/{.git,node_modules,out,dist}/**';
+    const [sourceFiles, constraintFiles] = await Promise.all([
+      vscode.workspace.findFiles(sourcePattern, exclude, 1000),
+      vscode.workspace.findFiles(constraintPattern, exclude, 1000)
+    ]);
+    return {
+      sourceFiles: sourceFiles.sort((a, b) => a.fsPath.localeCompare(b.fsPath)),
+      constraintFiles: constraintFiles.sort((a, b) => a.fsPath.localeCompare(b.fsPath))
+    };
   }
 
   private async refreshFiles(): Promise<void> {
     let sourceFiles: string[] = [];
     let constraintFiles: string[] = [];
     if (this.projectFolder) {
-      const root = vscode.Uri.file(this.projectFolder);
-      const [sources, constraints] = await Promise.all([
-        vscode.workspace.findFiles(new vscode.RelativePattern(root, '**/*.v'), '**/{.git,node_modules,out}/**', 100),
-        vscode.workspace.findFiles(new vscode.RelativePattern(root, '**/*.cst'), '**/{.git,node_modules,out}/**', 100)
-      ]);
-      sourceFiles = sources.map(file => file.fsPath);
-      constraintFiles = constraints.map(file => file.fsPath);
+      const files = await this.findProjectFiles(this.projectFolder);
+      sourceFiles = files.sourceFiles.map(file => file.fsPath);
+      constraintFiles = files.constraintFiles.map(file => file.fsPath);
     }
     await this.postMessage({
       type: 'state',
@@ -188,29 +274,43 @@ class Dashboard implements vscode.Disposable {
   private setWatching(enabled: boolean): void {
     this.watchFilesEnabled = enabled;
     this.disposeWatchers();
-    if (!enabled || !this.projectFolder) {
+    if (!enabled) {
       return;
     }
 
-    const folder = vscode.Uri.file(this.projectFolder);
-    const watcher = vscode.workspace.createFileSystemWatcher(
-      new vscode.RelativePattern(folder, '**/*.{v,cst}')
-    );
     this.watcherDisposables.push(
-      watcher,
-      watcher.onDidCreate(file => this.fileChanged('Added', file)),
-      watcher.onDidChange(file => this.fileChanged('Changed', file)),
-      watcher.onDidDelete(file => this.fileChanged('Removed', file))
+      vscode.workspace.onDidSaveTextDocument(document => {
+        void this.fileSaved(document);
+      })
     );
   }
 
-  private fileChanged(action: string, file: vscode.Uri): void {
-    void this.postMessage({
-      type: 'log',
-      text: `${action}: ${path.basename(file.fsPath)}`
-    });
-    void this.postMessage({ type: 'fileChange' });
-    void this.refreshFiles();
+  private async fileSaved(document: vscode.TextDocument): Promise<void> {
+    if (!this.projectFolder) {
+      return;
+    }
+
+    try {
+      const state = await this.getCurrentState();
+      const selectedFiles = [
+        this.getChosenSourceFile(state),
+        this.getChosenConstraintFile(state)
+      ].filter((file): file is string => Boolean(file));
+      const savedPath = this.normalizePath(document.uri.fsPath);
+      if (!selectedFiles.some(file => this.normalizePath(file) === savedPath)) {
+        return;
+      }
+
+      void this.postMessage({
+        type: 'log',
+        text: `Saved: ${path.basename(document.uri.fsPath)}`
+      });
+      void this.postMessage({ type: 'fileChange' });
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      await this.postMessage({ type: 'log', text: `Watch Files failed: ${detail}` });
+      void vscode.window.showErrorMessage(`Watch Files failed: ${detail}`);
+    }
   }
 
   private disposeWatchers(): void {
@@ -219,95 +319,247 @@ class Dashboard implements vscode.Disposable {
     }
   }
 
-  private runConfiguredCommand(setting: string, label: string): void {
-    const config = vscode.workspace.getConfiguration('fpgaToolkit');
-    const template = config.get<string>(setting, '').trim();
-    if (!template) {
-      void this.postMessage({
-        type: 'log',
-        text: `${label} command is not configured. Set "fpgaToolkit.${setting}" in Settings.`
+  private queueConfiguredCommand(setting: string, label: string): void {
+    this.commandQueue = this.commandQueue
+      .then(() => this.runConfiguredCommand(setting, label))
+      .catch(error => {
+        const detail = error instanceof Error ? error.message : String(error);
+        if (!this.panelDisposed) {
+          void this.postMessage({ type: 'log', text: `${label} failed: ${detail}` });
+          void vscode.window.showErrorMessage(`${label} failed: ${detail}`);
+        }
       });
-      void this.postMessage({ type: 'endProcess' });
-      void vscode.window.showWarningMessage(`Configure fpgaToolkit.${setting} to use ${label}.`);
-      return;
-    }
-    if (!this.projectFolder) {
-      void vscode.window.showErrorMessage('Select a project folder before starting a build.');
-      void this.postMessage({ type: 'endProcess' });
+  }
+
+  private async runConfiguredCommand(setting: string, label: string): Promise<void> {
+    if (this.panelDisposed) {
       return;
     }
 
-    void this.refreshFiles().then(async () => {
+    try {
+      const config = vscode.workspace.getConfiguration('fpgaToolkit');
+      const template = config.get<string>(setting, '').trim();
+      if (!this.projectFolder) {
+        throw new Error('Open a .v or .cst file from a folder containing both file types before starting a build.');
+      }
+
+      await this.refreshFiles();
       const state = await this.getCurrentState();
-      const command = this.expandCommand(template, state);
-      const terminal = vscode.window.createTerminal({
-        name: `FPGA Toolkit: ${label}`,
-        cwd: this.projectFolder
-      });
-      let shellIntegrationStarted = false;
-      let fallback: ReturnType<typeof setTimeout> | undefined;
-      const startListener = vscode.window.onDidStartTerminalShellExecution(event => {
-        if (event.terminal !== terminal) {
-          return;
-        }
-        shellIntegrationStarted = true;
-        clearTimeout(fallback);
-        void (async () => {
-          for await (const output of event.execution.read()) {
-            await this.postMessage({ type: 'log', text: output });
-          }
-        })();
-      });
-      const endListener = vscode.window.onDidEndTerminalShellExecution(event => {
-        if (event.terminal !== terminal) {
-          return;
-        }
-        startListener.dispose();
-        endListener.dispose();
-        const status = event.exitCode === undefined ? 'unknown' : String(event.exitCode);
-        void this.postMessage({ type: 'log', text: `Process exited with code ${status}` });
-        void this.postMessage({ type: 'endProcess' });
-      });
-      this.disposables.push(startListener, endListener);
-      fallback = setTimeout(() => {
-        if (!shellIntegrationStarted) {
-          startListener.dispose();
-          endListener.dispose();
-          void this.postMessage({
-            type: 'log',
-            text: 'Shell integration is unavailable; command is running in the terminal.'
-          });
-          void this.postMessage({ type: 'endProcess' });
-        }
-      }, 5000);
-      terminal.show();
-      terminal.sendText(command);
+      if (
+        setting !== 'softResetCommand' &&
+        (!state.sourceFiles.length || !state.constraintFiles.length)
+      ) {
+        throw new Error('The active project folder must contain at least one .v file and one .cst file.');
+      }
+
+      const command = template
+        ? this.expandCommand(template, state)
+        : await this.createDefaultCommand(setting, state);
+      await this.postMessage({ type: 'startProcess' });
       await this.postMessage({ type: 'log', text: `Started ${label} in ${this.projectFolder}` });
+      const exitCode = await this.executeCommand(command);
+      if (exitCode !== 0) {
+        throw new Error(`Command exited with code ${exitCode}.`);
+      }
+      await this.postMessage({ type: 'log', text: `Process exited with code ${exitCode}` });
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      if (!this.panelDisposed) {
+        await this.postMessage({ type: 'log', text: `${label} failed: ${detail}` });
+        void vscode.window.showErrorMessage(`${label} failed: ${detail}`);
+      }
+    } finally {
+      await this.postMessage({ type: 'endProcess' });
+    }
+  }
+
+  private executeCommand(command: string): Promise<number> {
+    return this.getCommandProcess().then(child => new Promise<number>((resolve, reject) => {
+      const marker = `__FPGA_TOOLKIT_DONE_${++this.commandId}__`;
+      this.pendingCommand = { marker, resolve, reject };
+      const workingDirectory = this.projectFolder.replace(/"/g, '""');
+      child.stdin.write(
+        `cd /d "${workingDirectory}"\r\n${command}\r\necho ${marker}:%errorlevel%\r\n`,
+        error => {
+          if (error && this.pendingCommand?.marker === marker) {
+            this.pendingCommand = undefined;
+            reject(error);
+          }
+        }
+      );
+    }));
+  }
+
+  private getCommandProcess(): Promise<ChildProcessWithoutNullStreams> {
+    if (this.activeProcess && this.commandProcessReady) {
+      return this.commandProcessReady;
+    }
+
+    const child = spawn(process.env.ComSpec || 'cmd.exe', ['/d', '/q'], {
+      cwd: this.projectFolder,
+      windowsHide: true,
+      stdio: ['pipe', 'pipe', 'pipe']
     });
+    this.activeProcess = child;
+
+    const readyMarker = `__FPGA_TOOLKIT_READY_${Date.now()}_${++this.commandId}__`;
+    let ready = false;
+    let resolveReady!: (process: ChildProcessWithoutNullStreams) => void;
+    let rejectReady!: (error: Error) => void;
+    const startup = new Promise<ChildProcessWithoutNullStreams>((resolve, reject) => {
+      resolveReady = resolve;
+      rejectReady = reject;
+    });
+    this.commandProcessReady = startup;
+
+    const stdout = createInterface({ input: child.stdout, crlfDelay: Infinity });
+    const stderr = createInterface({ input: child.stderr, crlfDelay: Infinity });
+    stdout.on('line', line => {
+      if (!ready) {
+        if (line.includes(readyMarker)) {
+          ready = true;
+          resolveReady(child);
+        }
+        return;
+      }
+
+      const pending = this.pendingCommand;
+      const markerIndex = pending ? line.indexOf(`${pending.marker}:`) : -1;
+      if (pending && markerIndex >= 0) {
+        const exitCode = Number(line.slice(markerIndex + pending.marker.length + 1).trim());
+        this.pendingCommand = undefined;
+        pending.resolve(Number.isFinite(exitCode) ? exitCode : 1);
+        return;
+      }
+      void this.postMessage({ type: 'log', text: line });
+    });
+    stderr.on('line', line => {
+      void this.postMessage({ type: 'log', text: line });
+    });
+
+    child.once('error', error => {
+      if (this.activeProcess === child) {
+        this.activeProcess = undefined;
+        this.commandProcessReady = undefined;
+      }
+      if (!ready) {
+        rejectReady(error);
+      }
+      this.pendingCommand?.reject(error);
+      this.pendingCommand = undefined;
+    });
+    child.once('close', code => {
+      const error = new Error(`Command shell exited with code ${code ?? 'unknown'}.`);
+      if (this.activeProcess === child) {
+        this.activeProcess = undefined;
+        this.commandProcessReady = undefined;
+      }
+      if (!ready) {
+        rejectReady(error);
+      }
+      this.pendingCommand?.reject(error);
+      this.pendingCommand = undefined;
+    });
+
+    child.stdin.write(`@echo off\r\nprompt $S\r\necho ${readyMarker}\r\n`);
+    return startup;
+  }
+
+  private async createDefaultCommand(setting: string, state: DashboardState): Promise<string> {
+    const environmentScript = path.join(this.ossCadSuiteFolder, 'environment.bat');
+    if (!this.ossCadSuiteFolder || !existsSync(environmentScript)) {
+      throw new Error('Select an OSS CAD Suite folder that contains environment.bat.');
+    }
+
+    const outputFolder = path.join(this.projectFolder, 'build');
+    if (setting === 'softResetCommand') {
+      return this.writeBatchScript(outputFolder, [
+        `call ${this.quoteCmdPath(environmentScript)}`,
+        'if errorlevel 1 exit /b %errorlevel%',
+        'openFPGALoader -b tangnano9k --reset'
+      ]);
+    }
+
+    await fs.mkdir(outputFolder, { recursive: true });
+
+    const sourceFile = this.getChosenSourceFile(state);
+    if (!sourceFile) {
+      throw new Error('No Verilog source file is available for this project.');
+    }
+    const constraints = this.getChosenConstraintFile(state);
+    if (!constraints) {
+      throw new Error('No constraints file is available for this project.');
+    }
+    const commands = [
+      `call ${this.quoteCmdPath(environmentScript)}`,
+      'if errorlevel 1 exit /b %errorlevel%',
+      'if not exist "build" mkdir "build"',
+      'if errorlevel 1 exit /b %errorlevel%',
+      `yosys -p "synth_gowin -json build/synth.json" ${this.quoteCmdPath(sourceFile)}`,
+      'if errorlevel 1 exit /b %errorlevel%',
+      `nextpnr-himbaechel --write build/pnr.json --device GW1NR-LV9QN88PC6/I5 --json build/synth.json --vopt ${this.quoteCmdPath(`cst=${constraints}`)} --vopt family=GW1N-9C`,
+      'if errorlevel 1 exit /b %errorlevel%',
+      'gowin_pack -d GW1N-9C -o build/stream.fs build/pnr.json',
+      'if errorlevel 1 exit /b %errorlevel%'
+    ];
+
+    if (setting === 'buildAndUploadCommand') {
+      const flash = this.flashEnabled ? '--write-flash ' : '';
+      commands.push(`openFPGALoader -b tangnano9k ${flash}build/stream.fs`);
+      commands.push('if errorlevel 1 exit /b %errorlevel%');
+    }
+
+    return this.writeBatchScript(outputFolder, commands);
+  }
+
+  private getChosenSourceFile(state: DashboardState): string | undefined {
+    return state.sourceFiles.includes(this.preferredSourceFile)
+      ? this.preferredSourceFile
+      : state.sourceFiles[0];
+  }
+
+  private getChosenConstraintFile(state: DashboardState): string | undefined {
+    return state.constraintFiles.includes(this.preferredConstraintFile)
+      ? this.preferredConstraintFile
+      : state.constraintFiles[0];
+  }
+
+  private normalizePath(file: string): string {
+    const resolved = path.resolve(file);
+    return process.platform === 'win32' ? resolved.toLowerCase() : resolved;
+  }
+
+  private async writeBatchScript(folder: string, commands: string[]): Promise<string> {
+    await fs.mkdir(folder, { recursive: true });
+    const scriptPath = path.join(folder, 'fpga-toolkit.cmd');
+    await fs.writeFile(scriptPath, `@echo off\r\n${commands.join('\r\n')}\r\n`, 'utf8');
+    return `call ${this.quoteCmdPath(scriptPath)}`;
+  }
+
+  private quoteCmdPath(value: string): string {
+    return `"${value.replace(/%/g, '%%')}"`;
   }
 
   private async getCurrentState(): Promise<DashboardState> {
-    const root = vscode.Uri.file(this.projectFolder);
-    const [sources, constraints] = await Promise.all([
-      vscode.workspace.findFiles(new vscode.RelativePattern(root, '**/*.v'), '**/{.git,node_modules,out}/**', 100),
-      vscode.workspace.findFiles(new vscode.RelativePattern(root, '**/*.cst'), '**/{.git,node_modules,out}/**', 100)
-    ]);
+    const files = await this.findProjectFiles(this.projectFolder);
     return {
       projectFolder: this.projectFolder,
       ossCadSuiteFolder: this.ossCadSuiteFolder,
-      sourceFiles: sources.map(file => file.fsPath),
-      constraintFiles: constraints.map(file => file.fsPath)
+      sourceFiles: files.sourceFiles.map(file => file.fsPath),
+      constraintFiles: files.constraintFiles.map(file => file.fsPath)
     };
   }
 
   private expandCommand(template: string, state: DashboardState): string {
     const quote = (value: string): string => `"${value.replace(/"/g, '\\"')}"`;
+    const sourceFile = this.getChosenSourceFile(state);
+    const constraintFile = this.getChosenConstraintFile(state);
     const replacements: Record<string, string> = {
       projectFolder: quote(state.projectFolder),
       ossCadSuiteFolder: quote(state.ossCadSuiteFolder),
-      sourceFile: state.sourceFiles[0] ? quote(state.sourceFiles[0]) : '',
-      constraintFile: state.constraintFiles[0] ? quote(state.constraintFiles[0]) : '',
-      flash: this.flashEnabled ? '--flash' : ''
+      sourceFile: sourceFile ? quote(sourceFile) : '',
+      constraintFile: constraintFile ? quote(constraintFile) : '',
+      flash: this.flashEnabled ? '--write-flash' : ''
     };
     return template.replace(/\$\{(projectFolder|ossCadSuiteFolder|sourceFile|constraintFile|flash)\}/g, (_match, key: string) => replacements[key]);
   }

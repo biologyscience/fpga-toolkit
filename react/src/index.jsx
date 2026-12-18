@@ -28,25 +28,8 @@ const COL = forwardRef(function COL({ className, children, ...rest }, ref) {
     )
 });
 
-function GRID({ className, children, ...rest }) {
-    return (
-        <div className={className === undefined ? 'grid' : `grid ${className}`} {...rest}>
-            {children}
-        </div>
-    )
-}
-
-function Titlebar() {
-    return (
-        <GRID id='titlebar'>
-            <span>FPGA Toolkit | Sipeed - Tang Nano 9K | Device: GW1NR-LV9QN88PC6/I5 | Family: GW1N-9C</span>
-        </GRID>
-    )
-}
-
 function Main() {
     const [loader, setLoader] = useState(false);
-    const [projectFolder, setProjectFolder] = useState('');
     const [OSSCADSuiteFolder, setOSSCADSuiteFolder] = useState('');
     const [verilogFile, setVerilogFile] = useState('');
     const [cstFile, setCstFile] = useState('');
@@ -70,7 +53,6 @@ function Main() {
             if (message.type === 'state') {
                 const state = message.state;
                 setOSSCADSuiteFolder(state.ossCadSuiteFolder || '');
-                setProjectFolder(state.projectFolder || '');
                 setVerilogFile((state.sourceFiles || []).map(fileName).join(', '));
                 setCstFile((state.constraintFiles || []).map(fileName).join(', '));
                 setFlash(Boolean(state.flashEnabled));
@@ -80,6 +62,8 @@ function Main() {
             } else if (message.type === 'fileChange' && watchRef.current) {
                 setLoader(true);
                 vscode.postMessage({ type: 'buildAndUpload' });
+            } else if (message.type === 'startProcess') {
+                setLoader(true);
             } else if (message.type === 'endProcess') {
                 setLoader(false);
             }
@@ -102,33 +86,12 @@ function Main() {
         vscode.postMessage({ type });
     };
 
-    const setProjectPath = (value) => {
-        setProjectFolder(value);
-        vscode.postMessage({ type: 'setProjectFolder', path: value });
-    };
-
-    const keyDown = (event) => {
-        if (event.key === 'Enter') {
-            event.currentTarget.blur();
-        }
-    };
-
     return (
         <COL className={'main'}>
             <ROW className={'folder'}>
                 <span>OSS CAD Suite Folder</span>
                 <input disabled value={OSSCADSuiteFolder} readOnly/>
                 <button onClick={() => vscode.postMessage({ type: 'browseOss' })}><LaunchRounded/></button>
-            </ROW>
-            <ROW className={'folder'}>
-                <span>Project Folder</span>
-                <input
-                    value={projectFolder}
-                    onChange={({ target }) => setProjectFolder(target.value)}
-                    onBlur={({ target }) => setProjectPath(target.value)}
-                    onKeyDown={keyDown}
-                />
-                <button onClick={() => vscode.postMessage({ type: 'browseProject' })}><LaunchRounded/></button>
             </ROW>
             <ROW className={'files'}>
                 <COL className={`type ${verilogFile?.length > 0 ? 'green' : 'red'}`}>
@@ -160,13 +123,14 @@ function Main() {
                 </ROW>
             </ROW>
             <COL className={'logs'}>
-                <span className='title'>Logs</span>
+                {/* <span className='title'>Logs</span> */}
                 <COL ref={logsWrapper} className={'wrapper'}>
                     {logs.map((x, i) => <span key={i}>{x}</span>)}
                 </COL>
             </COL>
             <ROW className={'footnote'}>
                 <span onClick={() => vscode.postMessage({ type: 'help' })}>How to use</span>
+                <span className='board-info'>Sipeed - Tang Nano 9K | Device: GW1NR-LV9QN88PC6/I5</span>
                 <span onClick={() => vscode.postMessage({ type: 'github' })}>View on GitHub</span>
             </ROW>
         </COL>
@@ -180,7 +144,6 @@ function fileName(path) {
 ReactDOM.createRoot(document.getElementById('root')).render(
     <CacheProvider value={emotionCache}>
         <StrictMode>
-            <Titlebar/>
             <Main/>
         </StrictMode>
     </CacheProvider>

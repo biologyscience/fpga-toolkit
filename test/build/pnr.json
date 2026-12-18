@@ -1,0 +1,4485 @@
+{
+  "creator": "Next Generation Place and Route (Version nextpnr-0.10-19-g12bb6df2)",
+  "modules": {
+    "top": {
+      "settings": {
+        "route": "00000000000000000000000000000001",
+        "router/tmg_ripup": "0 ",
+        "router1/useEstimate": "1 ",
+        "router1/fullCleanupReroute": "1 ",
+        "router1/cleanupReroute": "1 ",
+        "router1/maxIterCnt": "200",
+        "place": "00000000000000000000000000000001",
+        "placer1/startTemp": "1.000000",
+        "placer1/minBelsForGridPick": "64",
+        "placer1/netShareWeight": "0.000000",
+        "placer1/constraintWeight": "10.000000",
+        "placerHeap/cellPlacementTimeout": "8",
+        "placerHeap/netShareWeight": "0.000000",
+        "placerHeap/parallelRefine": "0 ",
+        "pack": "00000000000000000000000000000001",
+        "synth": "00000000000000000000000000000001",
+        "placerHeap/timingWeight": "10 ",
+        "placerHeap/criticalityExponent": "2",
+        "placerHeap/beta": "0.900000",
+        "placerHeap/alpha": "0.100000",
+        "seed": "0011000101000001010110010010011001010011010110001001011110010011",
+        "arch.type": " ",
+        "arch.name": "ARCHNAME",
+        "router": "default",
+        "placer": "heap",
+        "auto_freq": "00000000000000000000000000000000",
+        "slack_redist_iter": "00000000000000000000000000000000",
+        "timing_driven": "00000000000000000000000000000001",
+        "target_freq": "12000000.000000",
+        "cst.filename": "c:\\Code\\fpga-toolkit\\test\\rules.cst",
+        "packer.partno": "GW1NR-LV9QN88PC6/I5",
+        "packer.chipdb": "GW1N-9C",
+        "packer.arch": "himbaechel/gowin"
+      },
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:1.1-31.10",
+        "hdlname": "train",
+        "dynports": "00000000000000000000000000000001"
+      },
+      "ports": {
+        "led": {
+          "direction": "output",
+          "bits": [ 7904, 7901, 7898, 7895, 7892, 7889 ]
+        },
+        "clk": {
+          "direction": "input",
+          "bits": [ 7694 ]
+        }
+      },
+      "cells": {
+        "counter_DFFR_Q_22_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X4Y10/LUT3"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 8056 ],
+            "I3": [ 7789 ]
+          }
+        },
+        "counter_DFFR_Q_4_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X3Y10/LUT0"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 8054 ],
+            "I3": [ 7802 ]
+          }
+        },
+        "counter_DFFR_Q_5_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X2Y12/LUT5"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 8052 ],
+            "I3": [ 7807 ]
+          }
+        },
+        "counter_DFFR_Q_7_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X1Y10/LUT4"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 8050 ],
+            "I3": [ 7817 ]
+          }
+        },
+        "counter_DFFR_Q_9_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X2Y12/LUT3"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 8048 ],
+            "I3": [ 7827 ]
+          }
+        },
+        "index_DFFRE_Q_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X2Y13/LUT5"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 8046 ],
+            "I3": [ 7832 ]
+          }
+        },
+        "index_DFFRE_Q_1_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X2Y12/LUT1"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 8044 ],
+            "I3": [ 7839 ]
+          }
+        },
+        "index_DFFRE_Q_3_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X2Y12/LUT0"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 8042 ],
+            "I3": [ 7848 ]
+          }
+        },
+        "counter_DFFR_Q_10_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X2Y12/LUT2"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 8062 ],
+            "I3": [ 7712 ]
+          }
+        },
+        "counter_DFFR_Q_17_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X4Y10/LUT4"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 8060 ],
+            "I3": [ 7755 ]
+          }
+        },
+        "counter_DFFR_Q_18_passthrough_lut$": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "00000000000000001111111100000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X4Y12/LUT0"
+          },
+          "port_directions": {
+            "F": "output",
+            "I3": "input"
+          },
+          "connections": {
+            "F": [ 8058 ],
+            "I3": [ 7762 ]
+          }
+        },
+        "counter_DFFR_Q_15_D_ALU_SUM_CIN_ALU_COUT_HEAD_ALULC": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "ALU_MODE": "C2L"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/ALU0"
+          },
+          "port_directions": {
+            "I2": "input",
+            "COUT": "output"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "COUT": [ 7994 ]
+          }
+        },
+        "index_DFFRE_Q_D_ALU_SUM_DUMMY_ALULC": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "ALU_MODE": "C2L"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y12/ALU5"
+          },
+          "port_directions": {
+          },
+          "connections": {
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_HEAD_ALULC": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "ALU_MODE": "C2L"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y12/ALU0"
+          },
+          "port_directions": {
+            "I2": "input",
+            "COUT": "output"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "COUT": [ 7992 ]
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_HEAD_ALULC": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "ALU_MODE": "ONE2C"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y12/ALU0"
+          },
+          "port_directions": {
+            "I2": "input",
+            "COUT": "output"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "COUT": [ 7991 ]
+          }
+        },
+        "GSR": {
+          "hide_name": 0,
+          "type": "GSR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000010",
+            "NEXTPNR_BEL": "X0Y0/GSR"
+          },
+          "port_directions": {
+            "GSRI": "input"
+          },
+          "connections": {
+            "GSRI": [ 7986 ]
+          }
+        },
+        "led_reg_DFFE_Q_D_LUT3_F_I1_LUT4_I2": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "0100000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y13/LUT6",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7706 ],
+            "I2": [ 7971 ],
+            "I1": [ 7850 ],
+            "I0": [ 7834 ],
+            "F": [ 7836 ]
+          }
+        },
+        "led_reg_DFFE_Q_D_LUT3_F_I1_LUT2_F": {
+          "hide_name": 0,
+          "type": "LUT2",
+          "parameters": {
+            "INIT": "0100"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y13/LUT4",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:139.23-140.26",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I1": [ 7844 ],
+            "I0": [ 7840 ],
+            "F": [ 7971 ]
+          }
+        },
+        "led_reg_DFFE_Q_D_LUT3_F": {
+          "hide_name": 0,
+          "type": "LUT3",
+          "parameters": {
+            "INIT": "01101010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y13/LUT0",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:143.23-144.37",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I2": [ 7861 ],
+            "I1": [ 7971 ],
+            "I0": [ 7909 ],
+            "F": [ 7923 ]
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3_LUT4_F": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "1000101010101010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y13/LUT4",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7971 ],
+            "I2": [ 7850 ],
+            "I1": [ 7834 ],
+            "I0": [ 7907 ],
+            "F": [ 7958 ]
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F_1": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "0100010101000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y15/LUT7",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7921 ],
+            "I2": [ 7844 ],
+            "I1": [ 7909 ],
+            "I0": [ 7840 ],
+            "F": [ 7964 ]
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT4_F": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "1010000011000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y15/LUT4",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7844 ],
+            "I2": [ 7840 ],
+            "I1": [ 7912 ],
+            "I0": [ 7915 ],
+            "F": [ 7965 ]
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3_LUT3_F": {
+          "hide_name": 0,
+          "type": "LUT3",
+          "parameters": {
+            "INIT": "10101100"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y14/LUT5",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:143.23-144.37",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I2": [ 7844 ],
+            "I1": [ 7918 ],
+            "I0": [ 7907 ],
+            "F": [ 7963 ]
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3_LUT3_F_I2_LUT4_F": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "1101110111011000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y14/LUT2",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7965 ],
+            "I2": [ 7964 ],
+            "I1": [ 7963 ],
+            "I0": [ 7850 ],
+            "F": [ 7961 ]
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3_LUT3_F": {
+          "hide_name": 0,
+          "type": "LUT3",
+          "parameters": {
+            "INIT": "00001000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y13/LUT5",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:143.23-144.37",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I2": [ 7961 ],
+            "I1": [ 7839 ],
+            "I0": [ 7844 ],
+            "F": [ 7959 ]
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "1111010011110000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y13/LUT1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7959 ],
+            "I2": [ 7958 ],
+            "I1": [ 7865 ],
+            "I0": [ 7863 ],
+            "F": [ 7956 ]
+          }
+        },
+        "led_reg_DFFE_Q_5": {
+          "hide_name": 0,
+          "type": "DFFE",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y13/DFF1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:19.7-19.56",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input",
+            "CE": "input"
+          },
+          "connections": {
+            "Q": [ 7907 ],
+            "D": [ 7956 ],
+            "CLK": [ 7701 ],
+            "CE": [ 7706 ]
+          }
+        },
+        "led_reg_DFFE_Q_4_D_LUT2_F_I1_LUT3_F": {
+          "hide_name": 0,
+          "type": "LUT3",
+          "parameters": {
+            "INIT": "00010000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y14/LUT7",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:143.23-144.37",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I2": [ 7861 ],
+            "I1": [ 7839 ],
+            "I0": [ 7844 ],
+            "F": [ 7953 ]
+          }
+        },
+        "led_reg_DFFE_Q_4_D_LUT2_F": {
+          "hide_name": 0,
+          "type": "LUT2",
+          "parameters": {
+            "INIT": "0110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y14/LUT0",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:139.23-140.26",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I1": [ 7953 ],
+            "I0": [ 7918 ],
+            "F": [ 7951 ]
+          }
+        },
+        "led_reg_DFFE_Q_4": {
+          "hide_name": 0,
+          "type": "DFFE",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y14/DFF0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:19.7-19.56",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input",
+            "CE": "input"
+          },
+          "connections": {
+            "Q": [ 7918 ],
+            "D": [ 7951 ],
+            "CLK": [ 7701 ],
+            "CE": [ 7706 ]
+          }
+        },
+        "led_reg_DFFE_Q_3_D_LUT2_F_I1_LUT3_F": {
+          "hide_name": 0,
+          "type": "LUT3",
+          "parameters": {
+            "INIT": "00100000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y14/LUT7",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:143.23-144.37",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I2": [ 7861 ],
+            "I1": [ 7839 ],
+            "I0": [ 7844 ],
+            "F": [ 7948 ]
+          }
+        },
+        "led_reg_DFFE_Q_3_D_LUT2_F": {
+          "hide_name": 0,
+          "type": "LUT2",
+          "parameters": {
+            "INIT": "0110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y14/LUT1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:139.23-140.26",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I1": [ 7948 ],
+            "I0": [ 7915 ],
+            "F": [ 7946 ]
+          }
+        },
+        "led_reg_DFFE_Q_3": {
+          "hide_name": 0,
+          "type": "DFFE",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y14/DFF1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:19.7-19.56",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input",
+            "CE": "input"
+          },
+          "connections": {
+            "Q": [ 7915 ],
+            "D": [ 7946 ],
+            "CLK": [ 7701 ],
+            "CE": [ 7706 ]
+          }
+        },
+        "led_reg_DFFE_Q_2_D_LUT2_F_I1_LUT3_F": {
+          "hide_name": 0,
+          "type": "LUT3",
+          "parameters": {
+            "INIT": "01000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y13/LUT7",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:143.23-144.37",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I2": [ 7861 ],
+            "I1": [ 7839 ],
+            "I0": [ 7844 ],
+            "F": [ 7943 ]
+          }
+        },
+        "led_reg_DFFE_Q_2_D_LUT2_F": {
+          "hide_name": 0,
+          "type": "LUT2",
+          "parameters": {
+            "INIT": "0110"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y13/LUT0",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:139.23-140.26",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I1": [ 7943 ],
+            "I0": [ 7912 ],
+            "F": [ 7941 ]
+          }
+        },
+        "led_reg_DFFE_Q_2": {
+          "hide_name": 0,
+          "type": "DFFE",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y13/DFF0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:19.7-19.56",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input",
+            "CE": "input"
+          },
+          "connections": {
+            "Q": [ 7912 ],
+            "D": [ 7941 ],
+            "CLK": [ 7701 ],
+            "CE": [ 7706 ]
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000110011",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y12/ALU1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:18.13-18.46|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7939 ],
+            "I3": [ 7987 ],
+            "I1": [ 7844 ],
+            "I0": [  ],
+            "COUT": [ 7936 ],
+            "CIN": [ 7991 ]
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000110011",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y12/ALU2",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:18.13-18.46|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7937 ],
+            "I3": [ 7987 ],
+            "I1": [ 7840 ],
+            "I0": [  ],
+            "COUT": [ 7934 ],
+            "CIN": [ 7936 ]
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000110011",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y12/ALU3",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:18.13-18.46|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7863 ],
+            "I3": [ 7987 ],
+            "I1": [ 7850 ],
+            "I0": [  ],
+            "COUT": [ 7932 ],
+            "CIN": [ 7934 ]
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000110011",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y12/ALU4",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:18.13-18.46|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7865 ],
+            "I3": [ 7987 ],
+            "I1": [ 7834 ],
+            "I0": [  ],
+            "COUT": [ 7929 ],
+            "CIN": [ 7932 ]
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000000000000011110011",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y12/ALU5",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:18.13-18.46|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7927 ],
+            "I3": [ 7987 ],
+            "I1": [  ],
+            "I0": [  ],
+            "COUT": [ 7930 ],
+            "CIN": [ 7929 ]
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F": {
+          "hide_name": 0,
+          "type": "LUT2",
+          "parameters": {
+            "INIT": "1001"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y13/LUT1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:139.23-140.26",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I1": [ 7927 ],
+            "I0": [ 7921 ],
+            "F": [ 7925 ]
+          }
+        },
+        "led_reg_DFFE_Q_1": {
+          "hide_name": 0,
+          "type": "DFFE",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y13/DFF1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:19.7-19.56",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input",
+            "CE": "input"
+          },
+          "connections": {
+            "Q": [ 7921 ],
+            "D": [ 7925 ],
+            "CLK": [ 7701 ],
+            "CE": [ 7706 ]
+          }
+        },
+        "led_reg_DFFE_Q": {
+          "hide_name": 0,
+          "type": "DFFE",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y13/DFF0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:19.7-19.56",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "Q": "output",
+            "D": "input",
+            "CLK": "input",
+            "CE": "input"
+          },
+          "connections": {
+            "Q": [ 7909 ],
+            "D": [ 7923 ],
+            "CLK": [ 7701 ],
+            "CE": [ 7706 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F_5": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y23/LUT2",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 7921 ],
+            "F": [ 7903 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F_4": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y15/LUT5",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 7918 ],
+            "F": [ 7891 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F_3": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y17/LUT6",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 7915 ],
+            "F": [ 7894 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F_2": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y15/LUT1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 7912 ],
+            "F": [ 7897 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F_1": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y17/LUT0",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 7909 ],
+            "F": [ 7900 ]
+          }
+        },
+        "led_OBUF_O_I_LUT1_F": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y14/LUT3",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 7907 ],
+            "F": [ 7888 ]
+          }
+        },
+        "led_OBUF_O_5": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y25/IOBB",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 7904 ],
+            "I": [ 7903 ]
+          }
+        },
+        "led_OBUF_O_4": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y24/IOBB",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 7901 ],
+            "I": [ 7900 ]
+          }
+        },
+        "led_OBUF_O_3": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y21/IOBB",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 7898 ],
+            "I": [ 7897 ]
+          }
+        },
+        "led_OBUF_O_2": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y20/IOBB",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 7895 ],
+            "I": [ 7894 ]
+          }
+        },
+        "led_OBUF_O_1": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y15/IOBB",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 7892 ],
+            "I": [ 7891 ]
+          }
+        },
+        "led_OBUF_O": {
+          "hide_name": 0,
+          "type": "OBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X0Y14/IOBA",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 7889 ],
+            "I": [ 7888 ]
+          }
+        },
+        "$PACKER_GND_DRV": {
+          "hide_name": 1,
+          "type": "GOWIN_GND",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000010",
+            "NEXTPNR_BEL": "X0Y0/GND"
+          },
+          "port_directions": {
+            "G": "output"
+          },
+          "connections": {
+            "G": [ 7987 ]
+          }
+        },
+        "$PACKER_VCC_DRV": {
+          "hide_name": 1,
+          "type": "GOWIN_VCC",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000010",
+            "NEXTPNR_BEL": "X0Y0/VCC"
+          },
+          "port_directions": {
+            "V": "output"
+          },
+          "connections": {
+            "V": [ 7986 ]
+          }
+        },
+        "index_DFFRE_Q_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y12/ALU4",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:23.26-23.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7832 ],
+            "I3": [ 7986 ],
+            "I1": [ 7834 ],
+            "I0": [  ],
+            "COUT": [ 7884 ],
+            "CIN": [ 7855 ]
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_MUX2_LUT5_O_S0_LUT4_F": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "0000100000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y12/LUT4",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7726 ],
+            "I2": [ 7721 ],
+            "I1": [ 7713 ],
+            "I0": [ 7828 ],
+            "F": [ 7879 ]
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_MUX2_LUT5_O_I1_LUT4_F": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "1000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/LUT7",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:153.41-153.66|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7749 ],
+            "I2": [ 7744 ],
+            "I1": [ 7738 ],
+            "I0": [ 7732 ],
+            "F": [ 7878 ]
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_MUX2_LUT5_O_I0_LUT1_F": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "00"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/LUT6",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:152.41-152.66|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [  ],
+            "F": [ 7877 ]
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_MUX2_LUT5_O": {
+          "hide_name": 0,
+          "type": "MUX2_LUT5",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/MUX6",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:154.14-154.54",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "S0": "input",
+            "O": "output",
+            "I1": "input",
+            "I0": "input"
+          },
+          "connections": {
+            "S0": [ 7879 ],
+            "O": [ 7869 ],
+            "I1": [ 7878 ],
+            "I0": [ 7877 ]
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_LUT4_F_I3_LUT4_F": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "0000001000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X5Y11/LUT1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7705 ],
+            "I2": [ 7785 ],
+            "I1": [ 7780 ],
+            "I0": [ 7769 ],
+            "F": [ 7872 ]
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_LUT4_F_2": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "0000000000010000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y11/LUT6",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7823 ],
+            "I2": [ 7818 ],
+            "I1": [ 7813 ],
+            "I0": [ 7808 ],
+            "F": [ 7867 ]
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_LUT4_F_1": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "0001000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/LUT6",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7803 ],
+            "I2": [ 7798 ],
+            "I1": [ 7777 ],
+            "I0": [ 7710 ],
+            "F": [ 7868 ]
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_LUT4_F": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "0000010000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/LUT7",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7872 ],
+            "I2": [ 7764 ],
+            "I1": [ 7757 ],
+            "I0": [ 7791 ],
+            "F": [ 7870 ]
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F": {
+          "hide_name": 0,
+          "type": "LUT4",
+          "parameters": {
+            "INIT": "1000000000000000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y11/LUT7",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:147.23-148.48",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I3": "input",
+            "I2": "input",
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I3": [ 7870 ],
+            "I2": [ 7869 ],
+            "I1": [ 7868 ],
+            "I0": [ 7867 ],
+            "F": [ 7706 ]
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM_CIN_ALU_COUT_SUM_LUT2_F": {
+          "hide_name": 0,
+          "type": "LUT2",
+          "parameters": {
+            "INIT": "1000"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y13/LUT2",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:139.23-140.26",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I1": "input",
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I1": [ 7865 ],
+            "I0": [ 7863 ],
+            "F": [ 7861 ]
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000000011000011001111",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y12/ALU1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:23.26-23.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7859 ],
+            "I3": [ 7986 ],
+            "I1": [ 7844 ],
+            "I0": [  ],
+            "COUT": [ 7857 ],
+            "CIN": [ 7992 ]
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM_CIN_ALU_COUT": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y12/ALU2",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:23.26-23.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7839 ],
+            "I3": [ 7986 ],
+            "I1": [ 7840 ],
+            "I0": [  ],
+            "COUT": [ 7854 ],
+            "CIN": [ 7857 ]
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y12/ALU3",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:23.26-23.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7848 ],
+            "I3": [ 7986 ],
+            "I1": [ 7850 ],
+            "I0": [  ],
+            "COUT": [ 7855 ],
+            "CIN": [ 7854 ]
+          }
+        },
+        "index_DFFRE_Q_3": {
+          "hide_name": 0,
+          "type": "DFFRE",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y12/DFF0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:43.8-43.68",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input",
+            "CE": "input"
+          },
+          "connections": {
+            "RESET": [ 7836 ],
+            "Q": [ 7850 ],
+            "D": [ 8042 ],
+            "CLK": [ 7701 ],
+            "CE": [ 7706 ]
+          }
+        },
+        "index_DFFRE_Q_2_D_LUT1_F": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y13/LUT2",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 7844 ],
+            "F": [ 7842 ]
+          }
+        },
+        "index_DFFRE_Q_2": {
+          "hide_name": 0,
+          "type": "DFFRE",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y13/DFF2",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:43.8-43.68",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input",
+            "CE": "input"
+          },
+          "connections": {
+            "RESET": [ 7836 ],
+            "Q": [ 7844 ],
+            "D": [ 7842 ],
+            "CLK": [ 7701 ],
+            "CE": [ 7706 ]
+          }
+        },
+        "index_DFFRE_Q_1": {
+          "hide_name": 0,
+          "type": "DFFRE",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y12/DFF1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:43.8-43.68",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input",
+            "CE": "input"
+          },
+          "connections": {
+            "RESET": [ 7836 ],
+            "Q": [ 7840 ],
+            "D": [ 8044 ],
+            "CLK": [ 7701 ],
+            "CE": [ 7706 ]
+          }
+        },
+        "index_DFFRE_Q": {
+          "hide_name": 0,
+          "type": "DFFRE",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y13/DFF5",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:43.8-43.68",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input",
+            "CE": "input"
+          },
+          "connections": {
+            "RESET": [ 7836 ],
+            "Q": [ 7834 ],
+            "D": [ 8046 ],
+            "CLK": [ 7701 ],
+            "CE": [ 7706 ]
+          }
+        },
+        "counter_DFFR_Q_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/ALU5",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7704 ],
+            "I3": [ 7986 ],
+            "I1": [ 7705 ],
+            "I0": [  ],
+            "COUT": [ 7787 ],
+            "CIN": [ 7774 ]
+          }
+        },
+        "counter_DFFR_Q_9_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y11/ALU2",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7827 ],
+            "I3": [ 7986 ],
+            "I1": [ 7828 ],
+            "I0": [  ],
+            "COUT": [ 7825 ],
+            "CIN": [ 7716 ]
+          }
+        },
+        "counter_DFFR_Q_9": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y12/DFF3",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7828 ],
+            "D": [ 8048 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_8_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y11/ALU3",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7822 ],
+            "I3": [ 7986 ],
+            "I1": [ 7823 ],
+            "I0": [  ],
+            "COUT": [ 7820 ],
+            "CIN": [ 7825 ]
+          }
+        },
+        "counter_DFFR_Q_8": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y11/DFF3",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7823 ],
+            "D": [ 7822 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_7_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y11/ALU4",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7817 ],
+            "I3": [ 7986 ],
+            "I1": [ 7818 ],
+            "I0": [  ],
+            "COUT": [ 7815 ],
+            "CIN": [ 7820 ]
+          }
+        },
+        "counter_DFFR_Q_7": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y10/DFF4",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7818 ],
+            "D": [ 8050 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_6_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y11/ALU5",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7812 ],
+            "I3": [ 7986 ],
+            "I1": [ 7813 ],
+            "I0": [  ],
+            "COUT": [ 7810 ],
+            "CIN": [ 7815 ]
+          }
+        },
+        "counter_DFFR_Q_6": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y11/DFF5",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7813 ],
+            "D": [ 7812 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_5_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/ALU0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7807 ],
+            "I3": [ 7986 ],
+            "I1": [ 7808 ],
+            "I0": [  ],
+            "COUT": [ 7805 ],
+            "CIN": [ 7810 ]
+          }
+        },
+        "counter_DFFR_Q_5": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y12/DFF5",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7808 ],
+            "D": [ 8052 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_4_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/ALU1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7802 ],
+            "I3": [ 7986 ],
+            "I1": [ 7803 ],
+            "I0": [  ],
+            "COUT": [ 7800 ],
+            "CIN": [ 7805 ]
+          }
+        },
+        "counter_DFFR_Q_4": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y10/DFF0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7803 ],
+            "D": [ 8054 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_3_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/ALU2",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7797 ],
+            "I3": [ 7986 ],
+            "I1": [ 7798 ],
+            "I0": [  ],
+            "COUT": [ 7795 ],
+            "CIN": [ 7800 ]
+          }
+        },
+        "counter_DFFR_Q_3": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/DFF2",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7798 ],
+            "D": [ 7797 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_2_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/ALU3",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7776 ],
+            "I3": [ 7986 ],
+            "I1": [ 7777 ],
+            "I0": [  ],
+            "COUT": [ 7773 ],
+            "CIN": [ 7795 ]
+          }
+        },
+        "counter_DFFR_Q_22_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y11/ALU5",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7789 ],
+            "I3": [ 7986 ],
+            "I1": [ 7791 ],
+            "I0": [  ],
+            "COUT": [ 7793 ],
+            "CIN": [ 7760 ]
+          }
+        },
+        "counter_DFFR_Q_22": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y10/DFF3",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7791 ],
+            "D": [ 8056 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_21_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y11/ALU0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7784 ],
+            "I3": [ 7986 ],
+            "I1": [ 7785 ],
+            "I0": [  ],
+            "COUT": [ 7782 ],
+            "CIN": [ 7787 ]
+          }
+        },
+        "counter_DFFR_Q_21": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y11/DFF0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7785 ],
+            "D": [ 7784 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_20_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y11/ALU1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7779 ],
+            "I3": [ 7986 ],
+            "I1": [ 7780 ],
+            "I0": [  ],
+            "COUT": [ 7771 ],
+            "CIN": [ 7782 ]
+          }
+        },
+        "counter_DFFR_Q_20": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y11/DFF1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7780 ],
+            "D": [ 7779 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_2": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/DFF3",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7777 ],
+            "D": [ 7776 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_1_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/ALU4",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7709 ],
+            "I3": [ 7986 ],
+            "I1": [ 7710 ],
+            "I0": [  ],
+            "COUT": [ 7774 ],
+            "CIN": [ 7773 ]
+          }
+        },
+        "counter_DFFR_Q_19_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y11/ALU2",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7768 ],
+            "I3": [ 7986 ],
+            "I1": [ 7769 ],
+            "I0": [  ],
+            "COUT": [ 7766 ],
+            "CIN": [ 7771 ]
+          }
+        },
+        "counter_DFFR_Q_19": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y11/DFF2",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7769 ],
+            "D": [ 7768 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_18_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y11/ALU3",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7762 ],
+            "I3": [ 7986 ],
+            "I1": [ 7764 ],
+            "I0": [  ],
+            "COUT": [ 7759 ],
+            "CIN": [ 7766 ]
+          }
+        },
+        "counter_DFFR_Q_18": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y12/DFF0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7764 ],
+            "D": [ 8058 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_17_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y11/ALU4",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7755 ],
+            "I3": [ 7986 ],
+            "I1": [ 7757 ],
+            "I0": [  ],
+            "COUT": [ 7760 ],
+            "CIN": [ 7759 ]
+          }
+        },
+        "counter_DFFR_Q_17": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X4Y10/DFF4",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7757 ],
+            "D": [ 8060 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_16_D_LUT1_F": {
+          "hide_name": 0,
+          "type": "LUT1",
+          "parameters": {
+            "INIT": "01"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y10/LUT0",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:135.23-136.15",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I0": "input",
+            "F": "output"
+          },
+          "connections": {
+            "I0": [ 7749 ],
+            "F": [ 7752 ]
+          }
+        },
+        "counter_DFFR_Q_16": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y10/DFF0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7749 ],
+            "D": [ 7752 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_15_D_ALU_SUM_CIN_ALU_COUT": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000000011000011001111",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/ALU1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7750 ],
+            "I3": [ 7986 ],
+            "I1": [ 7749 ],
+            "I0": [  ],
+            "COUT": [ 7746 ],
+            "CIN": [ 7994 ]
+          }
+        },
+        "counter_DFFR_Q_15_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/ALU2",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7742 ],
+            "I3": [ 7986 ],
+            "I1": [ 7744 ],
+            "I0": [  ],
+            "COUT": [ 7740 ],
+            "CIN": [ 7746 ]
+          }
+        },
+        "counter_DFFR_Q_15": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/DFF2",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7744 ],
+            "D": [ 7742 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_14_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/ALU3",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7736 ],
+            "I3": [ 7986 ],
+            "I1": [ 7738 ],
+            "I0": [  ],
+            "COUT": [ 7734 ],
+            "CIN": [ 7740 ]
+          }
+        },
+        "counter_DFFR_Q_14": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/DFF3",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7738 ],
+            "D": [ 7736 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_13_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/ALU4",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7730 ],
+            "I3": [ 7986 ],
+            "I1": [ 7732 ],
+            "I0": [  ],
+            "COUT": [ 7728 ],
+            "CIN": [ 7734 ]
+          }
+        },
+        "counter_DFFR_Q_13": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/DFF4",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7732 ],
+            "D": [ 7730 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_12_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/ALU5",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7725 ],
+            "I3": [ 7986 ],
+            "I1": [ 7726 ],
+            "I0": [  ],
+            "COUT": [ 7723 ],
+            "CIN": [ 7728 ]
+          }
+        },
+        "counter_DFFR_Q_12": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X1Y11/DFF5",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7726 ],
+            "D": [ 7725 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_11_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y11/ALU0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7720 ],
+            "I3": [ 7986 ],
+            "I1": [ 7721 ],
+            "I0": [  ],
+            "COUT": [ 7715 ],
+            "CIN": [ 7723 ]
+          }
+        },
+        "counter_DFFR_Q_11": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y11/DFF0",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7721 ],
+            "D": [ 7720 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_10_D_ALU_SUM": {
+          "hide_name": 0,
+          "type": "ALU",
+          "parameters": {
+            "RAW_ALU_LUT": "00000000000000001100000000111100",
+            "ALU_MODE": "00000000000000000000000000000010"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y11/ALU1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "I2": "input",
+            "SUM": "output",
+            "I3": "input",
+            "I1": "input",
+            "I0": "input",
+            "COUT": "output",
+            "CIN": "input"
+          },
+          "connections": {
+            "I2": [ 7986 ],
+            "SUM": [ 7712 ],
+            "I3": [ 7986 ],
+            "I1": [ 7713 ],
+            "I0": [  ],
+            "COUT": [ 7716 ],
+            "CIN": [ 7715 ]
+          }
+        },
+        "counter_DFFR_Q_10": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X2Y12/DFF2",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7713 ],
+            "D": [ 8062 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q_1": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/DFF4",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7710 ],
+            "D": [ 7709 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "counter_DFFR_Q": {
+          "hide_name": 0,
+          "type": "DFFR",
+          "parameters": {
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000001",
+            "NEXTPNR_BEL": "X3Y11/DFF5",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:15.5-29.8|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:31.7-31.59",
+            "module_not_derived": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "RESET": "input",
+            "Q": "output",
+            "D": "input",
+            "CLK": "input"
+          },
+          "connections": {
+            "RESET": [ 7706 ],
+            "Q": [ 7705 ],
+            "D": [ 7704 ],
+            "CLK": [ 7701 ]
+          }
+        },
+        "clk_IBUF_I": {
+          "hide_name": 0,
+          "type": "IBUF",
+          "parameters": {
+            "NET_I": "NET",
+            "NET_O": "NET"
+          },
+          "attributes": {
+            "BEL_STRENGTH": "00000000000000000000000000000101",
+            "NEXTPNR_BEL": "X46Y16/IOBA",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:2.16-2.19",
+            "keep": "00000000000000000000000000000001"
+          },
+          "port_directions": {
+            "O": "output",
+            "I": "input"
+          },
+          "connections": {
+            "O": [ 7701 ],
+            "I": [ 7694 ]
+          }
+        }
+      },
+      "netnames": {
+        "counter_DFFR_Q_10$conn$D": {
+          "hide_name": 0,
+          "bits": [ 8062 ] ,
+          "attributes": {
+            "ROUTING": "X2Y12/F2;;1;X2Y12/XD2;X2Y12/XD2/F2;1"
+          }
+        },
+        "counter_DFFR_Q_17$conn$D": {
+          "hide_name": 0,
+          "bits": [ 8060 ] ,
+          "attributes": {
+            "ROUTING": "X4Y10/F4;;1;X4Y10/XD4;X4Y10/XD4/F4;1"
+          }
+        },
+        "counter_DFFR_Q_18$conn$D": {
+          "hide_name": 0,
+          "bits": [ 8058 ] ,
+          "attributes": {
+            "ROUTING": "X4Y12/F0;;1;X4Y12/XD0;X4Y12/XD0/F0;1"
+          }
+        },
+        "counter_DFFR_Q_22$conn$D": {
+          "hide_name": 0,
+          "bits": [ 8056 ] ,
+          "attributes": {
+            "ROUTING": "X4Y10/F3;;1;X4Y10/XD3;X4Y10/XD3/F3;1"
+          }
+        },
+        "counter_DFFR_Q_4$conn$D": {
+          "hide_name": 0,
+          "bits": [ 8054 ] ,
+          "attributes": {
+            "ROUTING": "X3Y10/F0;;1;X3Y10/XD0;X3Y10/XD0/F0;1"
+          }
+        },
+        "counter_DFFR_Q_5$conn$D": {
+          "hide_name": 0,
+          "bits": [ 8052 ] ,
+          "attributes": {
+            "ROUTING": "X2Y12/F5;;1;X2Y12/XD5;X2Y12/XD5/F5;1"
+          }
+        },
+        "counter_DFFR_Q_7$conn$D": {
+          "hide_name": 0,
+          "bits": [ 8050 ] ,
+          "attributes": {
+            "ROUTING": "X1Y10/F4;;1;X1Y10/XD4;X1Y10/XD4/F4;1"
+          }
+        },
+        "counter_DFFR_Q_9$conn$D": {
+          "hide_name": 0,
+          "bits": [ 8048 ] ,
+          "attributes": {
+            "ROUTING": "X2Y12/F3;;1;X2Y12/XD3;X2Y12/XD3/F3;1"
+          }
+        },
+        "index_DFFRE_Q$conn$D": {
+          "hide_name": 0,
+          "bits": [ 8046 ] ,
+          "attributes": {
+            "ROUTING": "X2Y13/F5;;1;X2Y13/XD5;X2Y13/XD5/F5;1"
+          }
+        },
+        "index_DFFRE_Q_1$conn$D": {
+          "hide_name": 0,
+          "bits": [ 8044 ] ,
+          "attributes": {
+            "ROUTING": "X2Y12/F1;;1;X2Y12/XD1;X2Y12/XD1/F1;1"
+          }
+        },
+        "index_DFFRE_Q_3$conn$D": {
+          "hide_name": 0,
+          "bits": [ 8042 ] ,
+          "attributes": {
+            "ROUTING": "X2Y12/F0;;1;X2Y12/XD0;X2Y12/XD0/F0;1"
+          }
+        },
+        "counter_DFFR_Q_15_D_ALU_SUM_CIN_ALU_COUT_HEAD_ALULC": {
+          "hide_name": 0,
+          "bits": [ 7994 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/COUT0;;1"
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_HEAD_ALULC": {
+          "hide_name": 0,
+          "bits": [ 7992 ] ,
+          "attributes": {
+            "ROUTING": "X3Y12/COUT0;;1"
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_HEAD_ALULC": {
+          "hide_name": 0,
+          "bits": [ 7991 ] ,
+          "attributes": {
+            "ROUTING": "X1Y12/COUT0;;1"
+          }
+        },
+        "index_DFFRE_Q_CE[2]": {
+          "hide_name": 0,
+          "bits": [ 7971 ] ,
+          "attributes": {
+            "ROUTING": "X2Y13/S240;X2Y13/S240/F4;1;X2Y13/B0;X2Y13/B0/S240;1;X2Y13/W240;X2Y13/W240/F4;1;X1Y13/X07;X1Y13/X07/W241;1;X1Y13/D4;X1Y13/D4/X07;1;X2Y13/F4;;1;X2Y13/C6;X2Y13/C6/F4;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3[3]": {
+          "hide_name": 0,
+          "bits": [ 7965 ] ,
+          "attributes": {
+            "ROUTING": "X1Y15/F4;;1;X1Y15/N100;X1Y15/N100/F4;1;X1Y14/D2;X1Y14/D2/N101;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3[2]": {
+          "hide_name": 0,
+          "bits": [ 7964 ] ,
+          "attributes": {
+            "ROUTING": "X1Y15/F7;;1;X1Y15/SN20;X1Y15/SN20/F7;1;X1Y14/C2;X1Y14/C2/N121;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3_LUT3_F_I2_LUT4_F_I3[1]": {
+          "hide_name": 0,
+          "bits": [ 7963 ] ,
+          "attributes": {
+            "ROUTING": "X1Y14/F5;;1;X1Y14/S250;X1Y14/S250/F5;1;X1Y14/B2;X1Y14/B2/S250;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3_LUT3_F_I2[2]": {
+          "hide_name": 0,
+          "bits": [ 7961 ] ,
+          "attributes": {
+            "ROUTING": "X1Y14/F2;;1;X1Y14/SN10;X1Y14/SN10/F2;1;X1Y13/C5;X1Y13/C5/N111;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3[3]": {
+          "hide_name": 0,
+          "bits": [ 7959 ] ,
+          "attributes": {
+            "ROUTING": "X1Y13/F5;;1;X1Y13/X08;X1Y13/X08/F5;1;X1Y13/D1;X1Y13/D1/X08;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_5_D_LUT4_F_I3[2]": {
+          "hide_name": 0,
+          "bits": [ 7958 ] ,
+          "attributes": {
+            "ROUTING": "X1Y13/F4;;1;X1Y13/C1;X1Y13/C1/F4;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_5_D": {
+          "hide_name": 0,
+          "bits": [ 7956 ] ,
+          "attributes": {
+            "ROUTING": "X1Y13/F1;;1;X1Y13/XD1;X1Y13/XD1/F1;1"
+          }
+        },
+        "led_reg_DFFE_Q_4_D_LUT2_F_I1[1]": {
+          "hide_name": 0,
+          "bits": [ 7953 ] ,
+          "attributes": {
+            "ROUTING": "X2Y14/F7;;1;X2Y14/X04;X2Y14/X04/F7;1;X2Y14/B0;X2Y14/B0/X04;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_4_D": {
+          "hide_name": 0,
+          "bits": [ 7951 ] ,
+          "attributes": {
+            "ROUTING": "X2Y14/F0;;1;X2Y14/XD0;X2Y14/XD0/F0;1"
+          }
+        },
+        "led_reg_DFFE_Q_3_D_LUT2_F_I1[1]": {
+          "hide_name": 0,
+          "bits": [ 7948 ] ,
+          "attributes": {
+            "ROUTING": "X1Y14/F7;;1;X1Y14/X04;X1Y14/X04/F7;1;X1Y14/B1;X1Y14/B1/X04;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_3_D": {
+          "hide_name": 0,
+          "bits": [ 7946 ] ,
+          "attributes": {
+            "ROUTING": "X1Y14/F1;;1;X1Y14/XD1;X1Y14/XD1/F1;1"
+          }
+        },
+        "led_reg_DFFE_Q_2_D_LUT2_F_I1[1]": {
+          "hide_name": 0,
+          "bits": [ 7943 ] ,
+          "attributes": {
+            "ROUTING": "X1Y13/F7;;1;X1Y13/X04;X1Y13/X04/F7;1;X1Y13/B0;X1Y13/B0/X04;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_2_D": {
+          "hide_name": 0,
+          "bits": [ 7941 ] ,
+          "attributes": {
+            "ROUTING": "X1Y13/F0;;1;X1Y13/XD0;X1Y13/XD0/F0;1"
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM": {
+          "hide_name": 0,
+          "bits": [ 7939 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "unused_bits": "0 "
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_SUM": {
+          "hide_name": 0,
+          "bits": [ 7937 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "unused_bits": "0 "
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN_ALU_COUT_CIN": {
+          "hide_name": 0,
+          "bits": [ 7936 ] ,
+          "attributes": {
+            "ROUTING": "X1Y12/COUT1;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:18.13-18.46|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_CIN": {
+          "hide_name": 0,
+          "bits": [ 7934 ] ,
+          "attributes": {
+            "ROUTING": "X1Y12/COUT2;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:18.13-18.46|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7932 ] ,
+          "attributes": {
+            "ROUTING": "X1Y12/COUT3;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:18.13-18.46|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7930 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "unused_bits": "0 ",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:18.13-18.46|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN": {
+          "hide_name": 0,
+          "bits": [ 7929 ] ,
+          "attributes": {
+            "ROUTING": "X1Y12/COUT4;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:18.13-18.46|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1[1]": {
+          "hide_name": 0,
+          "bits": [ 7927 ] ,
+          "attributes": {
+            "ROUTING": "X1Y12/F5;;1;X1Y12/E130;X1Y12/E130/F5;1;X2Y12/S230;X2Y12/S230/E131;1;X2Y13/B1;X2Y13/B1/S231;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_1_D": {
+          "hide_name": 0,
+          "bits": [ 7925 ] ,
+          "attributes": {
+            "ROUTING": "X2Y13/F1;;1;X2Y13/XD1;X2Y13/XD1/F1;1"
+          }
+        },
+        "led_reg_DFFE_Q_D": {
+          "hide_name": 0,
+          "bits": [ 7923 ] ,
+          "attributes": {
+            "ROUTING": "X2Y13/F0;;1;X2Y13/XD0;X2Y13/XD0/F0;1"
+          }
+        },
+        "led_reg[0]": {
+          "hide_name": 0,
+          "bits": [ 7921 ] ,
+          "attributes": {
+            "ROUTING": "X2Y13/N100;X2Y13/N100/Q1;1;X2Y13/A1;X2Y13/A1/N100;1;X2Y13/EW20;X2Y13/EW20/Q1;1;X1Y13/S260;X1Y13/S260/W121;1;X1Y15/D7;X1Y15/D7/S262;1;X2Y13/Q1;;1;X2Y13/S810;X2Y13/S810/Q1;1;X2Y21/S220;X2Y21/S220/S818;1;X2Y23/W220;X2Y23/W220/S222;1;X1Y23/X05;X1Y23/X05/W221;1;X1Y23/A2;X1Y23/A2/X05;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "led_reg[4]": {
+          "hide_name": 0,
+          "bits": [ 7918 ] ,
+          "attributes": {
+            "ROUTING": "X1Y14/B5;X1Y14/B5/W111;1;X2Y14/EW10;X2Y14/EW10/Q0;1;X1Y14/S210;X1Y14/S210/W111;1;X1Y15/A5;X1Y15/A5/S211;1;X2Y14/Q0;;1;X2Y14/X01;X2Y14/X01/Q0;1;X2Y14/A0;X2Y14/A0/X01;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "led_reg[3]": {
+          "hide_name": 0,
+          "bits": [ 7915 ] ,
+          "attributes": {
+            "ROUTING": "X1Y14/S100;X1Y14/S100/Q1;1;X1Y15/A4;X1Y15/A4/S101;1;X1Y14/X02;X1Y14/X02/Q1;1;X1Y14/A1;X1Y14/A1/X02;1;X1Y14/Q1;;1;X1Y14/S130;X1Y14/S130/Q1;1;X1Y15/S230;X1Y15/S230/S131;1;X1Y17/A6;X1Y17/A6/S232;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "led_reg[2]": {
+          "hide_name": 0,
+          "bits": [ 7912 ] ,
+          "attributes": {
+            "ROUTING": "X1Y15/A1;X1Y15/A1/S272;1;X1Y15/B4;X1Y15/B4/S272;1;X1Y13/W130;X1Y13/W130/Q0;1;X1Y13/S270;X1Y13/S270/W130;1;X1Y13/Q0;;1;X1Y13/N100;X1Y13/N100/Q0;1;X1Y13/A0;X1Y13/A0/N100;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "led_reg[1]": {
+          "hide_name": 0,
+          "bits": [ 7909 ] ,
+          "attributes": {
+            "ROUTING": "X2Y13/S800;X2Y13/S800/Q0;1;X2Y17/W200;X2Y17/W200/S804;1;X1Y17/X01;X1Y17/X01/W201;1;X1Y17/A0;X1Y17/A0/X01;1;X2Y13/X01;X2Y13/X01/Q0;1;X2Y13/A0;X2Y13/A0/X01;1;X2Y13/Q0;;1;X2Y13/S200;X2Y13/S200/Q0;1;X2Y15/W200;X2Y15/W200/S202;1;X1Y15/X05;X1Y15/X05/W201;1;X1Y15/B7;X1Y15/B7/X05;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:10.15-10.22"
+          }
+        },
+        "led_reg[5]": {
+          "hide_name": 0,
+          "bits": [ 7907 ] ,
+          "attributes": {
+            "ROUTING": "X1Y13/S130;X1Y13/S130/Q1;1;X1Y14/A3;X1Y14/A3/S131;1;X1Y13/S100;X1Y13/S100/Q1;1;X1Y14/A5;X1Y14/A5/S101;1;X1Y13/Q1;;1;X1Y13/W210;X1Y13/W210/Q1;1;X1Y13/A4;X1Y13/A4/W210;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "led[0]": {
+          "hide_name": 0,
+          "bits": [ 7904 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26"
+          }
+        },
+        "led_OBUF_O_I[0]": {
+          "hide_name": 0,
+          "bits": [ 7903 ] ,
+          "attributes": {
+            "ROUTING": "X1Y23/F2;;1;X1Y23/S220;X1Y23/S220/F2;1;X1Y25/W220;X1Y25/W220/S222;1;X0Y25/D1;X0Y25/D1/W221;1"
+          }
+        },
+        "led[1]": {
+          "hide_name": 0,
+          "bits": [ 7901 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26"
+          }
+        },
+        "led_OBUF_O_I[1]": {
+          "hide_name": 0,
+          "bits": [ 7900 ] ,
+          "attributes": {
+            "ROUTING": "X1Y17/F0;;1;X1Y17/EW10;X1Y17/EW10/F0;1;X0Y17/S810;X0Y17/S810/W111;1;X0Y25/N100;X0Y25/N100/S818;1;X0Y24/D1;X0Y24/D1/N101;1"
+          }
+        },
+        "led[2]": {
+          "hide_name": 0,
+          "bits": [ 7898 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26"
+          }
+        },
+        "led_OBUF_O_I[2]": {
+          "hide_name": 0,
+          "bits": [ 7897 ] ,
+          "attributes": {
+            "ROUTING": "X1Y15/F1;;1;X1Y15/W100;X1Y15/W100/F1;1;X0Y15/S800;X0Y15/S800/W101;1;X0Y23/N200;X0Y23/N200/S808;1;X0Y21/D1;X0Y21/D1/N202;1"
+          }
+        },
+        "led[3]": {
+          "hide_name": 0,
+          "bits": [ 7895 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26"
+          }
+        },
+        "led_OBUF_O_I[3]": {
+          "hide_name": 0,
+          "bits": [ 7894 ] ,
+          "attributes": {
+            "ROUTING": "X1Y17/F6;;1;X1Y17/W130;X1Y17/W130/F6;1;X0Y17/S270;X0Y17/S270/W131;1;X0Y19/S220;X0Y19/S220/S272;1;X0Y20/D1;X0Y20/D1/S221;1"
+          }
+        },
+        "led[4]": {
+          "hide_name": 0,
+          "bits": [ 7892 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26"
+          }
+        },
+        "led_OBUF_O_I[4]": {
+          "hide_name": 0,
+          "bits": [ 7891 ] ,
+          "attributes": {
+            "ROUTING": "X1Y15/F5;;1;X1Y15/EW20;X1Y15/EW20/F5;1;X0Y15/D1;X0Y15/D1/W121;1"
+          }
+        },
+        "led[5]": {
+          "hide_name": 0,
+          "bits": [ 7889 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:3.23-3.26"
+          }
+        },
+        "led_OBUF_O_I[5]": {
+          "hide_name": 0,
+          "bits": [ 7888 ] ,
+          "attributes": {
+            "ROUTING": "X1Y14/F3;;1;X1Y14/W130;X1Y14/W130/F3;1;X0Y14/A0;X0Y14/A0/W131;1"
+          }
+        },
+        "index_DFFRE_Q_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7884 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "unused_bits": "0 ",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:23.26-23.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_MUX2_LUT5_O_S0[4]": {
+          "hide_name": 0,
+          "bits": [ 7879 ] ,
+          "attributes": {
+            "ROUTING": "X2Y12/F4;;1;X2Y12/SN20;X2Y12/SN20/F4;1;X2Y11/W260;X2Y11/W260/N121;1;X1Y11/SEL6;X1Y11/SEL6/W261;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_MUX2_LUT5_O_I1": {
+          "hide_name": 0,
+          "bits": [ 7878 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/F7;;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:151.13-151.15"
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_MUX2_LUT5_O_I0": {
+          "hide_name": 0,
+          "bits": [ 7877 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/F6;;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:151.9-151.11"
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3_LUT4_F_I3[3]": {
+          "hide_name": 0,
+          "bits": [ 7872 ] ,
+          "attributes": {
+            "ROUTING": "X5Y11/F1;;1;X5Y11/W210;X5Y11/W210/F1;1;X3Y11/X02;X3Y11/X02/W212;1;X3Y11/D7;X3Y11/D7/X02;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3[3]": {
+          "hide_name": 0,
+          "bits": [ 7870 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/F7;;1;X3Y11/EW20;X3Y11/EW20/F7;1;X2Y11/D7;X2Y11/D7/W121;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3[2]": {
+          "hide_name": 0,
+          "bits": [ 7869 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/OF6;;1;X1Y11/E260;X1Y11/E260/OF6;1;X2Y11/C7;X2Y11/C7/E261;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3[1]": {
+          "hide_name": 0,
+          "bits": [ 7868 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/F6;;1;X3Y11/EW10;X3Y11/EW10/F6;1;X2Y11/B7;X2Y11/B7/W111;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "index_DFFRE_Q_CE_LUT4_F_I3[0]": {
+          "hide_name": 0,
+          "bits": [ 7867 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/F6;;1;X2Y11/X03;X2Y11/X03/F6;1;X2Y11/A7;X2Y11/A7/X03;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM[1]": {
+          "hide_name": 0,
+          "bits": [ 7865 ] ,
+          "attributes": {
+            "ROUTING": "X1Y13/B2;X1Y13/B2/S111;1;X1Y12/F4;;1;X1Y12/SN10;X1Y12/SN10/F4;1;X1Y13/B1;X1Y13/B1/S111;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_1_D_LUT2_F_I1_ALU_SUM_CIN_ALU_COUT_SUM[0]": {
+          "hide_name": 0,
+          "bits": [ 7863 ] ,
+          "attributes": {
+            "ROUTING": "X1Y13/A2;X1Y13/A2/S131;1;X1Y12/F3;;1;X1Y12/S130;X1Y12/S130/F3;1;X1Y13/A1;X1Y13/A1/S131;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM_CIN_ALU_COUT_SUM[2]": {
+          "hide_name": 0,
+          "bits": [ 7861 ] ,
+          "attributes": {
+            "ROUTING": "X2Y13/C0;X2Y13/C0/E121;1;X1Y13/X05;X1Y13/X05/F2;1;X1Y13/C7;X1Y13/C7/X05;1;X1Y13/EW20;X1Y13/EW20/F2;1;X2Y13/S220;X2Y13/S220/E121;1;X2Y14/C7;X2Y14/C7/S221;1;X1Y13/F2;;1;X1Y13/S220;X1Y13/S220/F2;1;X1Y14/C7;X1Y14/C7/S221;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM_CIN_ALU_COUT_CIN_ALU_COUT_SUM": {
+          "hide_name": 0,
+          "bits": [ 7859 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "unused_bits": "0 "
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM_CIN_ALU_COUT_CIN": {
+          "hide_name": 0,
+          "bits": [ 7857 ] ,
+          "attributes": {
+            "ROUTING": "X3Y12/COUT1;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:23.26-23.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7855 ] ,
+          "attributes": {
+            "ROUTING": "X3Y12/COUT3;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:23.26-23.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM_CIN": {
+          "hide_name": 0,
+          "bits": [ 7854 ] ,
+          "attributes": {
+            "ROUTING": "X3Y12/COUT2;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:23.26-23.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "index[2]": {
+          "hide_name": 0,
+          "bits": [ 7850 ] ,
+          "attributes": {
+            "ROUTING": "X2Y12/E130;X2Y12/E130/Q0;1;X3Y12/B3;X3Y12/B3/E131;1;X2Y12/S250;X2Y12/S250/S130;1;X2Y13/B6;X2Y13/B6/S251;1;X1Y14/A2;X1Y14/A2/S252;1;X1Y12/S250;X1Y12/S250/W111;1;X2Y12/S130;X2Y12/S130/Q0;1;X2Y12/W100;X2Y12/W100/Q0;1;X1Y12/S200;X1Y12/S200/W101;1;X1Y13/C4;X1Y13/C4/S201;1;X2Y12/Q0;;1;X2Y12/EW10;X2Y12/EW10/Q0;1;X1Y12/B3;X1Y12/B3/W111;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "index_DFFRE_Q_3_D": {
+          "hide_name": 0,
+          "bits": [ 7848 ] ,
+          "attributes": {
+            "ROUTING": "X3Y12/F3;;1;X3Y12/EW20;X3Y12/EW20/F3;1;X2Y12/D0;X2Y12/D0/W121;1"
+          }
+        },
+        "index[0]": {
+          "hide_name": 0,
+          "bits": [ 7844 ] ,
+          "attributes": {
+            "ROUTING": "X1Y14/C5;X1Y14/C5/S201;1;X1Y13/S200;X1Y13/S200/W101;1;X1Y15/C7;X1Y15/C7/S202;1;X2Y12/E230;X2Y12/E230/N131;1;X3Y12/B1;X3Y12/B1/E231;1;X2Y13/W130;X2Y13/W130/Q2;1;X1Y13/A5;X1Y13/A5/W131;1;X1Y13/A7;X1Y13/A7/W200;1;X2Y13/X05;X2Y13/X05/Q2;1;X2Y13/A2;X2Y13/A2/X05;1;X2Y13/B4;X2Y13/B4/W100;1;X1Y13/W200;X1Y13/W200/W101;1;X2Y13/S100;X2Y13/S100/Q2;1;X2Y14/A7;X2Y14/A7/S101;1;X2Y13/SN10;X2Y13/SN10/Q2;1;X2Y14/W250;X2Y14/W250/S111;1;X1Y14/A7;X1Y14/A7/W251;1;X2Y13/W100;X2Y13/W100/Q2;1;X1Y13/S240;X1Y13/S240/W101;1;X1Y15/D4;X1Y15/D4/S242;1;X2Y13/Q2;;1;X2Y13/N130;X2Y13/N130/Q2;1;X2Y12/W230;X2Y12/W230/N131;1;X1Y12/B1;X1Y12/B1/W231;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "index_DFFRE_Q_2_D": {
+          "hide_name": 0,
+          "bits": [ 7842 ] ,
+          "attributes": {
+            "ROUTING": "X2Y13/F2;;1;X2Y13/XD2;X2Y13/XD2/F2;1"
+          }
+        },
+        "index[1]": {
+          "hide_name": 0,
+          "bits": [ 7840 ] ,
+          "attributes": {
+            "ROUTING": "X2Y12/E210;X2Y12/E210/Q1;1;X3Y12/B2;X3Y12/B2/E211;1;X2Y12/S100;X2Y12/S100/Q1;1;X2Y13/A4;X2Y13/A4/S101;1;X2Y12/EW20;X2Y12/EW20/Q1;1;X1Y12/S220;X1Y12/S220/W121;1;X1Y14/S220;X1Y14/S220/S222;1;X1Y15/C4;X1Y15/C4/S221;1;X2Y12/W130;X2Y12/W130/Q1;1;X1Y12/S230;X1Y12/S230/W131;1;X1Y14/S230;X1Y14/S230/S232;1;X1Y15/A7;X1Y15/A7/S231;1;X2Y12/Q1;;1;X2Y12/W210;X2Y12/W210/Q1;1;X1Y12/B2;X1Y12/B2/W211;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:11.15-11.20"
+          }
+        },
+        "index_DFFRE_Q_3_D_ALU_SUM_CIN_ALU_COUT_SUM[1]": {
+          "hide_name": 0,
+          "bits": [ 7839 ] ,
+          "attributes": {
+            "ROUTING": "X3Y12/W220;X3Y12/W220/F2;1;X2Y12/D1;X2Y12/D1/W221;1;X1Y13/B5;X1Y13/B5/W232;1;X3Y12/S220;X3Y12/S220/F2;1;X3Y14/W220;X3Y14/W220/S222;1;X1Y14/X05;X1Y14/X05/W222;1;X1Y14/B7;X1Y14/B7/X05;1;X3Y12/S130;X3Y12/S130/F2;1;X3Y13/W230;X3Y13/W230/S131;1;X1Y13/B7;X1Y13/B7/W232;1;X3Y12/F2;;1;X3Y12/W130;X3Y12/W130/F2;1;X2Y12/S270;X2Y12/S270/W131;1;X2Y14/B7;X2Y14/B7/S272;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "led_reg_DFFE_Q_D_LUT3_F_I1_LUT4_I2_F": {
+          "hide_name": 0,
+          "bits": [ 7836 ] ,
+          "attributes": {
+            "ROUTING": "X2Y13/LSR1;X2Y13/LSR1/X07;1;X2Y13/X07;X2Y13/X07/F6;1;X2Y13/LSR2;X2Y13/LSR2/X07;1;X2Y13/F6;;1;X2Y13/N260;X2Y13/N260/F6;1;X2Y12/X05;X2Y12/X05/N261;1;X2Y12/LSR0;X2Y12/LSR0/X05;1"
+          }
+        },
+        "index[3]": {
+          "hide_name": 0,
+          "bits": [ 7834 ] ,
+          "attributes": {
+            "ROUTING": "X3Y13/N270;X3Y13/N270/E131;1;X3Y12/B4;X3Y12/B4/N271;1;X2Y13/EW10;X2Y13/EW10/Q5;1;X1Y13/B4;X1Y13/B4/W111;1;X1Y13/N250;X1Y13/N250/W251;1;X1Y12/B4;X1Y12/B4/N251;1;X2Y13/Q5;;1;X2Y13/E130;X2Y13/E130/Q5;1;X2Y13/A6;X2Y13/A6/E130;1;X2Y13/W250;X2Y13/W250/Q5;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "index_DFFRE_Q_D": {
+          "hide_name": 0,
+          "bits": [ 7832 ] ,
+          "attributes": {
+            "ROUTING": "X3Y12/F4;;1;X3Y12/SN20;X3Y12/SN20/F4;1;X3Y13/W220;X3Y13/W220/S121;1;X2Y13/D5;X2Y13/D5/W221;1"
+          }
+        },
+        "counter[7]": {
+          "hide_name": 0,
+          "bits": [ 7828 ] ,
+          "attributes": {
+            "ROUTING": "X2Y12/E100;X2Y12/E100/Q3;1;X2Y12/A4;X2Y12/A4/E100;1;X2Y12/Q3;;1;X2Y12/N230;X2Y12/N230/Q3;1;X2Y11/B2;X2Y11/B2/N231;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_9_D": {
+          "hide_name": 0,
+          "bits": [ 7827 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/F2;;1;X2Y11/S220;X2Y11/S220/F2;1;X2Y12/D3;X2Y12/D3/S221;1"
+          }
+        },
+        "counter_DFFR_Q_9_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7825 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/COUT2;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[8]": {
+          "hide_name": 0,
+          "bits": [ 7823 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/X02;X2Y11/X02/Q3;1;X2Y11/D6;X2Y11/D6/X02;1;X2Y11/Q3;;1;X2Y11/B3;X2Y11/B3/Q3;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_8_D": {
+          "hide_name": 0,
+          "bits": [ 7822 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/F3;;1;X2Y11/XD3;X2Y11/XD3/F3;1"
+          }
+        },
+        "counter_DFFR_Q_8_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7820 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/COUT3;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[9]": {
+          "hide_name": 0,
+          "bits": [ 7818 ] ,
+          "attributes": {
+            "ROUTING": "X1Y10/E130;X1Y10/E130/Q4;1;X2Y10/S270;X2Y10/S270/E131;1;X2Y11/B4;X2Y11/B4/S271;1;X1Y10/Q4;;1;X1Y10/S100;X1Y10/S100/Q4;1;X1Y11/E240;X1Y11/E240/S101;1;X2Y11/C6;X2Y11/C6/E241;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_7_D": {
+          "hide_name": 0,
+          "bits": [ 7817 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/F4;;1;X2Y11/EW20;X2Y11/EW20/F4;1;X1Y11/N260;X1Y11/N260/W121;1;X1Y10/D4;X1Y10/D4/N261;1"
+          }
+        },
+        "counter_DFFR_Q_7_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7815 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/COUT4;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[10]": {
+          "hide_name": 0,
+          "bits": [ 7813 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/E250;X2Y11/E250/Q5;1;X2Y11/B5;X2Y11/B5/E250;1;X2Y11/Q5;;1;X2Y11/N250;X2Y11/N250/Q5;1;X2Y11/B6;X2Y11/B6/N250;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_6_D": {
+          "hide_name": 0,
+          "bits": [ 7812 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/F5;;1;X2Y11/XD5;X2Y11/XD5/F5;1"
+          }
+        },
+        "counter_DFFR_Q_6_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7810 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/CIN0;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[11]": {
+          "hide_name": 0,
+          "bits": [ 7808 ] ,
+          "attributes": {
+            "ROUTING": "X2Y12/SN10;X2Y12/SN10/Q5;1;X2Y11/E210;X2Y11/E210/N111;1;X3Y11/B0;X3Y11/B0/E211;1;X2Y12/Q5;;1;X2Y12/N100;X2Y12/N100/Q5;1;X2Y11/W200;X2Y11/W200/N101;1;X2Y11/A6;X2Y11/A6/W200;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_5_D": {
+          "hide_name": 0,
+          "bits": [ 7807 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/F0;;1;X3Y11/W100;X3Y11/W100/F0;1;X2Y11/S240;X2Y11/S240/W101;1;X2Y12/D5;X2Y12/D5/S241;1"
+          }
+        },
+        "counter_DFFR_Q_5_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7805 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/COUT0;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[12]": {
+          "hide_name": 0,
+          "bits": [ 7803 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/B1;X3Y11/B1/S111;1;X3Y10/Q0;;1;X3Y10/SN10;X3Y10/SN10/Q0;1;X3Y11/D6;X3Y11/D6/S111;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_4_D": {
+          "hide_name": 0,
+          "bits": [ 7802 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/F1;;1;X3Y11/N100;X3Y11/N100/F1;1;X3Y10/D0;X3Y10/D0/N101;1"
+          }
+        },
+        "counter_DFFR_Q_4_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7800 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/COUT1;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[13]": {
+          "hide_name": 0,
+          "bits": [ 7798 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/X01;X3Y11/X01/Q2;1;X3Y11/B2;X3Y11/B2/X01;1;X3Y11/Q2;;1;X3Y11/X05;X3Y11/X05/Q2;1;X3Y11/C6;X3Y11/C6/X05;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_3_D": {
+          "hide_name": 0,
+          "bits": [ 7797 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/F2;;1;X3Y11/XD2;X3Y11/XD2/F2;1"
+          }
+        },
+        "counter_DFFR_Q_3_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7795 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/COUT2;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter_DFFR_Q_22_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7793 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "unused_bits": "0 ",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[22]": {
+          "hide_name": 0,
+          "bits": [ 7791 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/E250;X4Y11/E250/S111;1;X4Y11/B5;X4Y11/B5/E250;1;X4Y10/Q3;;1;X4Y10/SN10;X4Y10/SN10/Q3;1;X4Y11/W250;X4Y11/W250/S111;1;X3Y11/A7;X3Y11/A7/W251;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "counter_DFFR_Q_22_D": {
+          "hide_name": 0,
+          "bits": [ 7789 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/F5;;1;X4Y11/N100;X4Y11/N100/F5;1;X4Y10/D3;X4Y10/D3/N101;1"
+          }
+        },
+        "counter_DFFR_Q_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7787 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/CIN0;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[17]": {
+          "hide_name": 0,
+          "bits": [ 7785 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/X05;X4Y11/X05/Q0;1;X4Y11/B0;X4Y11/B0/X05;1;X4Y11/Q0;;1;X4Y11/EW20;X4Y11/EW20/Q0;1;X5Y11/C1;X5Y11/C1/E121;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_21_D": {
+          "hide_name": 0,
+          "bits": [ 7784 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/F0;;1;X4Y11/XD0;X4Y11/XD0/F0;1"
+          }
+        },
+        "counter_DFFR_Q_21_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7782 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/COUT0;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[18]": {
+          "hide_name": 0,
+          "bits": [ 7780 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/B1;X4Y11/B1/Q1;1;X4Y11/Q1;;1;X4Y11/E130;X4Y11/E130/Q1;1;X5Y11/B1;X5Y11/B1/E131;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_20_D": {
+          "hide_name": 0,
+          "bits": [ 7779 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/F1;;1;X4Y11/XD1;X4Y11/XD1/F1;1"
+          }
+        },
+        "counter[14]": {
+          "hide_name": 0,
+          "bits": [ 7777 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/B3;X3Y11/B3/Q3;1;X3Y11/Q3;;1;X3Y11/W130;X3Y11/W130/Q3;1;X3Y11/B6;X3Y11/B6/W130;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_2_D": {
+          "hide_name": 0,
+          "bits": [ 7776 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/F3;;1;X3Y11/XD3;X3Y11/XD3/F3;1"
+          }
+        },
+        "counter_DFFR_Q_1_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7774 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/COUT4;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter_DFFR_Q_2_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7773 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/COUT3;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter_DFFR_Q_20_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7771 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/COUT1;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[19]": {
+          "hide_name": 0,
+          "bits": [ 7769 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/X01;X4Y11/X01/Q2;1;X4Y11/B2;X4Y11/B2/X01;1;X4Y11/Q2;;1;X4Y11/EW10;X4Y11/EW10/Q2;1;X5Y11/A1;X5Y11/A1/E111;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_19_D": {
+          "hide_name": 0,
+          "bits": [ 7768 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/F2;;1;X4Y11/XD2;X4Y11/XD2/F2;1"
+          }
+        },
+        "counter_DFFR_Q_19_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7766 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/COUT2;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[20]": {
+          "hide_name": 0,
+          "bits": [ 7764 ] ,
+          "attributes": {
+            "ROUTING": "X4Y12/N130;X4Y12/N130/Q0;1;X4Y11/B3;X4Y11/B3/N131;1;X4Y12/Q0;;1;X4Y12/EW20;X4Y12/EW20/Q0;1;X3Y12/N220;X3Y12/N220/W121;1;X3Y11/C7;X3Y11/C7/N221;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "counter_DFFR_Q_18_D": {
+          "hide_name": 0,
+          "bits": [ 7762 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/F3;;1;X4Y11/SN20;X4Y11/SN20/F3;1;X4Y12/D0;X4Y12/D0/S121;1"
+          }
+        },
+        "counter_DFFR_Q_17_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7760 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/COUT4;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter_DFFR_Q_18_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7759 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/COUT3;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[21]": {
+          "hide_name": 0,
+          "bits": [ 7757 ] ,
+          "attributes": {
+            "ROUTING": "X4Y10/SN20;X4Y10/SN20/Q4;1;X4Y11/B4;X4Y11/B4/S121;1;X4Y10/Q4;;1;X4Y10/W130;X4Y10/W130/Q4;1;X3Y10/S270;X3Y10/S270/W131;1;X3Y11/B7;X3Y11/B7/S271;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "counter_DFFR_Q_17_D": {
+          "hide_name": 0,
+          "bits": [ 7755 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/F4;;1;X4Y11/N130;X4Y11/N130/F4;1;X4Y10/D4;X4Y10/D4/N131;1"
+          }
+        },
+        "counter_DFFR_Q_16_D": {
+          "hide_name": 0,
+          "bits": [ 7752 ] ,
+          "attributes": {
+            "ROUTING": "X1Y10/F0;;1;X1Y10/XD0;X1Y10/XD0/F0;1"
+          }
+        },
+        "counter_DFFR_Q_15_D_ALU_SUM_CIN_ALU_COUT_SUM": {
+          "hide_name": 0,
+          "bits": [ 7750 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "unused_bits": "0 "
+          }
+        },
+        "counter[0]": {
+          "hide_name": 0,
+          "bits": [ 7749 ] ,
+          "attributes": {
+            "ROUTING": "X1Y10/N100;X1Y10/N100/Q0;1;X1Y10/A0;X1Y10/A0/N100;1;X1Y11/D7;X1Y11/D7/S111;1;X1Y10/Q0;;1;X1Y10/SN10;X1Y10/SN10/Q0;1;X1Y11/B1;X1Y11/B1/S111;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "counter_DFFR_Q_15_D_ALU_SUM_CIN": {
+          "hide_name": 0,
+          "bits": [ 7746 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/COUT1;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[1]": {
+          "hide_name": 0,
+          "bits": [ 7744 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/N130;X1Y11/N130/Q2;1;X1Y11/C7;X1Y11/C7/N130;1;X1Y11/Q2;;1;X1Y11/X01;X1Y11/X01/Q2;1;X1Y11/B2;X1Y11/B2/X01;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "counter_DFFR_Q_15_D": {
+          "hide_name": 0,
+          "bits": [ 7742 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/F2;;1;X1Y11/XD2;X1Y11/XD2/F2;1"
+          }
+        },
+        "counter_DFFR_Q_15_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7740 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/COUT2;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[2]": {
+          "hide_name": 0,
+          "bits": [ 7738 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/B3;X1Y11/B3/Q3;1;X1Y11/Q3;;1;X1Y11/W130;X1Y11/W130/Q3;1;X1Y11/B7;X1Y11/B7/W130;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "counter_DFFR_Q_14_D": {
+          "hide_name": 0,
+          "bits": [ 7736 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/F3;;1;X1Y11/XD3;X1Y11/XD3/F3;1"
+          }
+        },
+        "counter_DFFR_Q_14_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7734 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/COUT3;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[3]": {
+          "hide_name": 0,
+          "bits": [ 7732 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/X03;X1Y11/X03/Q4;1;X1Y11/B4;X1Y11/B4/X03;1;X1Y11/Q4;;1;X1Y11/E130;X1Y11/E130/Q4;1;X1Y11/A7;X1Y11/A7/E130;1",
+            "force_downto": "00000000000000000000000000000001",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21"
+          }
+        },
+        "counter_DFFR_Q_13_D": {
+          "hide_name": 0,
+          "bits": [ 7730 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/F4;;1;X1Y11/XD4;X1Y11/XD4/F4;1"
+          }
+        },
+        "counter_DFFR_Q_13_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7728 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/COUT4;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[4]": {
+          "hide_name": 0,
+          "bits": [ 7726 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/W100;X1Y11/W100/Q5;1;X1Y11/B5;X1Y11/B5/W100;1;X1Y11/Q5;;1;X1Y11/EW20;X1Y11/EW20/Q5;1;X2Y11/S260;X2Y11/S260/E121;1;X2Y12/D4;X2Y12/D4/S261;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_12_D": {
+          "hide_name": 0,
+          "bits": [ 7725 ] ,
+          "attributes": {
+            "ROUTING": "X1Y11/F5;;1;X1Y11/XD5;X1Y11/XD5/F5;1"
+          }
+        },
+        "counter_DFFR_Q_12_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7723 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/CIN0;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[5]": {
+          "hide_name": 0,
+          "bits": [ 7721 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/S100;X2Y11/S100/Q0;1;X2Y11/B0;X2Y11/B0/S100;1;X2Y11/Q0;;1;X2Y11/S130;X2Y11/S130/Q0;1;X2Y12/C4;X2Y12/C4/S131;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_11_D": {
+          "hide_name": 0,
+          "bits": [ 7720 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/F0;;1;X2Y11/XD0;X2Y11/XD0/F0;1"
+          }
+        },
+        "$PACKER_GND": {
+          "hide_name": 1,
+          "bits": [ 7987 ] ,
+          "attributes": {
+            "ROUTING": "X1Y12/D4;X1Y12/D4/W270;1;X1Y12/D3;X1Y12/D3/S270;1;X1Y12/D1;X1Y12/D1/E270;1;X1Y12/E270;X1Y12/E270/VSS;1;X1Y12/D2;X1Y12/D2/S270;1;X1Y12/S270;X1Y12/S270/VSS;1;X1Y12/D5;X1Y12/D5/W270;1;X1Y12/W270;X1Y12/W270/VSS;1;X1Y12/VSS;;1"
+          }
+        },
+        "$PACKER_VCC": {
+          "hide_name": 1,
+          "bits": [ 7986 ] ,
+          "attributes": {
+            "ROUTING": "X1Y12/C5;X1Y12/C5/X08;1;X4Y11/D0;X4Y11/D0/X08;1;X2Y11/D4;X2Y11/D4/X07;1;X2Y11/X07;X2Y11/X07/VCC;1;X3Y11/D1;X3Y11/D1/X08;1;X3Y11/D4;X3Y11/D4/X04;1;X2Y11/C5;X2Y11/C5/W262;1;X4Y11/W260;X4Y11/W260/VCC;1;X3Y11/C1;X3Y11/C1/X04;1;X3Y12/D3;X3Y12/D3/X03;1;X3Y11/C2;X3Y11/C2/X04;1;X2Y11/C4;X2Y11/C4/W242;1;X4Y11/W240;X4Y11/W240/VCC;1;X3Y12/C3;X3Y12/C3/X04;1;X3Y12/C1;X3Y12/C1/X04;1;X4Y11/C4;X4Y11/C4/X08;1;X1Y11/C5;X1Y11/C5/E261;1;X0Y11/E260;X0Y11/E260/VCC;1;X4Y11/D5;X4Y11/D5/X07;1;X4Y11/X07;X4Y11/X07/VCC;1;X3Y11/D0;X3Y11/D0/X08;1;X1Y11/D1;X1Y11/D1/E202;1;X0Y11/W200;X0Y11/W200/VCC;1;X3Y11/C0;X3Y11/C0/X04;1;X3Y11/X04;X3Y11/X04/VCC;1;X4Y11/C2;X4Y11/C2/X04;1;X2Y11/C0;X2Y11/C0/X04;1;X3Y12/D2;X3Y12/D2/X03;1;X3Y12/X03;X3Y12/X03/VCC;1;X1Y11/C2;X1Y11/C2/X04;1;X4Y11/D3;X4Y11/D3/X03;1;X4Y11/X03;X4Y11/X03/VCC;1;X2Y11/D1;X2Y11/D1/S221;1;X2Y10/S220;X2Y10/S220/VCC;1;X3Y11/C4;X3Y11/C4/S222;1;X3Y9/S220;X3Y9/S220/VCC;1;X3Y9/VCC;;1;X2Y11/D0;X2Y11/D0/N222;1;X2Y13/N220;X2Y13/N220/VCC;1;X2Y13/VCC;;1;X0Y0/C4;X0Y0/C4/N221;1;X0Y1/N220;X0Y1/N220/VCC;1;X0Y1/VCC;;1;X1Y12/C4;X1Y12/C4/X08;1;X1Y12/X08;X1Y12/X08/VCC;1;X4Y11/C1;X4Y11/C1/X04;1;X4Y11/X04;X4Y11/X04/VCC;1;X4Y11/C3;X4Y11/C3/N262;1;X4Y13/N260;X4Y13/N260/VCC;1;X4Y13/VCC;;1;X1Y11/D2;X1Y11/D2/S221;1;X1Y10/S220;X1Y10/S220/VCC;1;X3Y12/C2;X3Y12/C2/X04;1;X3Y12/X04;X3Y12/X04/VCC;1;X3Y12/D1;X3Y12/D1/S202;1;X3Y10/S200;X3Y10/S200/VCC;1;X3Y10/VCC;;1;X2Y11/C2;X2Y11/C2/X04;1;X2Y11/C1;X2Y11/C1/S261;1;X2Y10/S260;X2Y10/S260/VCC;1;X2Y10/VCC;;1;X4Y11/C0;X4Y11/C0/S242;1;X4Y9/S240;X4Y9/S240/VCC;1;X4Y9/VCC;;1;X1Y11/D4;X1Y11/D4/X07;1;X3Y11/D3;X3Y11/D3/N202;1;X3Y13/N200;X3Y13/N200/VCC;1;X3Y13/VCC;;1;X4Y11/C5;X4Y11/C5/N201;1;X4Y12/N200;X4Y12/N200/VCC;1;X4Y12/VCC;;1;X1Y12/C3;X1Y12/C3/X04;1;X1Y12/X04;X1Y12/X04/VCC;1;X3Y11/C3;X3Y11/C3/W242;1;X5Y11/W240;X5Y11/W240/VCC;1;X5Y11/VCC;;1;X4Y11/D4;X4Y11/D4/W202;1;X6Y11/W200;X6Y11/W200/VCC;1;X6Y11/VCC;;1;X1Y11/C0;X1Y11/C0/X04;1;X4Y11/D1;X4Y11/D1/S221;1;X4Y10/S220;X4Y10/S220/VCC;1;X4Y10/VCC;;1;X3Y12/C0;X3Y12/C0/W262;1;X5Y12/W260;X5Y12/W260/VCC;1;X5Y12/VCC;;1;X1Y11/C1;X1Y11/C1/X04;1;X1Y11/X04;X1Y11/X04/VCC;1;X1Y11/C3;X1Y11/C3/S262;1;X1Y9/S260;X1Y9/S260/VCC;1;X1Y9/VCC;;1;X1Y12/C0;X1Y12/C0/N262;1;X1Y14/N260;X1Y14/N260/VCC;1;X1Y14/VCC;;1;X1Y12/C1;X1Y12/C1/N261;1;X1Y13/N260;X1Y13/N260/VCC;1;X1Y13/VCC;;1;X1Y11/C4;X1Y11/C4/S201;1;X1Y10/S200;X1Y10/S200/VCC;1;X1Y10/VCC;;1;X2Y11/D2;X2Y11/D2/E222;1;X0Y11/E220;X0Y11/E220/VCC;1;X0Y11/VCC;;1;X3Y12/D4;X3Y12/D4/N262;1;X3Y14/N260;X3Y14/N260/VCC;1;X3Y14/VCC;;1;X3Y12/C4;X3Y12/C4/X08;1;X3Y12/X08;X3Y12/X08/VCC;1;X3Y12/VCC;;1;X1Y12/C2;X1Y12/C2/E241;1;X0Y12/E240;X0Y12/E240/VCC;1;X0Y12/VCC;;1;X3Y11/D2;X3Y11/D2/X08;1;X1Y11/D5;X1Y11/D5/X07;1;X1Y11/X07;X1Y11/X07/VCC;1;X1Y11/VCC;;1;X1Y11/D3;X1Y11/D3/N221;1;X1Y12/N220;X1Y12/N220/VCC;1;X1Y12/VCC;;1;X2Y11/D5;X2Y11/D5/N241;1;X2Y12/N240;X2Y12/N240/VCC;1;X2Y12/VCC;;1;X2Y11/C3;X2Y11/C3/X04;1;X2Y11/X04;X2Y11/X04/VCC;1;X2Y11/VCC;;1;X4Y11/D2;X4Y11/D2/X08;1;X4Y11/X08;X4Y11/X08/VCC;1;X4Y11/VCC;;1;X2Y11/D3;X2Y11/D3/S202;1;X2Y9/S200;X2Y9/S200/VCC;1;X2Y9/VCC;;1;X3Y11/D5;X3Y11/D5/X07;1;X3Y11/X07;X3Y11/X07/VCC;1;X3Y11/C5;X3Y11/C5/X08;1;X3Y11/X08;X3Y11/X08/VCC;1;X3Y11/VCC;;1"
+          }
+        },
+        "counter_DFFR_Q_10_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7716 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/COUT1;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter_DFFR_Q_11_D_ALU_SUM_COUT": {
+          "hide_name": 0,
+          "bits": [ 7715 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/COUT0;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:27.24-27.35|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/arith_map.v:57.7-63.5|d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_sim.v:1033.25-1033.29",
+            "abc9_carry": "00000000000000000000000000000001"
+          }
+        },
+        "counter[6]": {
+          "hide_name": 0,
+          "bits": [ 7713 ] ,
+          "attributes": {
+            "ROUTING": "X2Y12/X01;X2Y12/X01/Q2;1;X2Y12/B4;X2Y12/B4/X01;1;X2Y12/Q2;;1;X2Y12/N130;X2Y12/N130/Q2;1;X2Y11/B1;X2Y11/B1/N131;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_10_D": {
+          "hide_name": 0,
+          "bits": [ 7712 ] ,
+          "attributes": {
+            "ROUTING": "X2Y11/F1;;1;X2Y11/SN20;X2Y11/SN20/F1;1;X2Y12/D2;X2Y12/D2/S121;1"
+          }
+        },
+        "counter[15]": {
+          "hide_name": 0,
+          "bits": [ 7710 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/B4;X3Y11/B4/X03;1;X3Y11/A6;X3Y11/A6/X03;1;X3Y11/X03;X3Y11/X03/Q4;1;X3Y11/Q4;;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_1_D": {
+          "hide_name": 0,
+          "bits": [ 7709 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/F4;;1;X3Y11/XD4;X3Y11/XD4/F4;1"
+          }
+        },
+        "index_DFFRE_Q_CE[3]": {
+          "hide_name": 0,
+          "bits": [ 7706 ] ,
+          "attributes": {
+            "ROUTING": "X4Y11/S270;X4Y11/S270/E272;1;X4Y12/LSR0;X4Y12/LSR0/S271;1;X2Y11/X08;X2Y11/X08/F7;1;X2Y11/LSR0;X2Y11/LSR0/X08;1;X1Y11/LSR1;X1Y11/LSR1/X08;1;X1Y11/LSR2;X1Y11/LSR2/X08;1;X2Y12/LSR1;X2Y12/LSR1/S271;1;X3Y11/LSR1;X3Y11/LSR1/E271;1;X2Y12/CE0;X2Y12/CE0/X06;1;X2Y11/W270;X2Y11/W270/F7;1;X2Y12/X06;X2Y12/X06/S271;1;X1Y11/X08;X1Y11/X08/W271;1;X2Y12/LSR2;X2Y12/LSR2/S271;1;X3Y11/LSR2;X3Y11/LSR2/E271;1;X4Y11/LSR1;X4Y11/LSR1/E272;1;X2Y10/E210;X2Y10/E210/N111;1;X3Y10/LSR0;X3Y10/LSR0/E211;1;X2Y13/CE2;X2Y13/CE2/X06;1;X2Y13/CE1;X2Y13/CE1/X06;1;X1Y10/LSR2;X1Y10/LSR2/W211;1;X2Y10/W210;X2Y10/W210/N111;1;X1Y10/LSR0;X1Y10/LSR0/W211;1;X4Y11/LSR0;X4Y11/LSR0/E272;1;X2Y13/X06;X2Y13/X06/S272;1;X2Y13/CE0;X2Y13/CE0/X06;1;X2Y11/S270;X2Y11/S270/F7;1;X2Y13/X02;X2Y13/X02/S272;1;X2Y13/D6;X2Y13/D6/X02;1;X2Y11/LSR2;X2Y11/LSR2/X08;1;X2Y11/LSR1;X2Y11/LSR1/X08;1;X2Y11/SN10;X2Y11/SN10/F7;1;X2Y12/S210;X2Y12/S210/S111;1;X2Y14/CE0;X2Y14/CE0/S212;1;X4Y10/LSR1;X4Y10/LSR1/N271;1;X2Y11/E270;X2Y11/E270/F7;1;X4Y11/N270;X4Y11/N270/E272;1;X4Y10/LSR2;X4Y10/LSR2/N271;1;X1Y13/CE0;X1Y13/CE0/S212;1;X2Y11/F7;;1;X2Y11/EW10;X2Y11/EW10/F7;1;X1Y11/S210;X1Y11/S210/W111;1;X1Y13/S210;X1Y13/S210/S212;1;X1Y14/CE0;X1Y14/CE0/S211;1",
+            "src": "d:\\Programs\\oss-cad-suite\\bin\\../share/yosys/gowin/cells_map.v:130.20-130.21",
+            "force_downto": "00000000000000000000000000000001"
+          }
+        },
+        "counter[16]": {
+          "hide_name": 0,
+          "bits": [ 7705 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/B5;X3Y11/B5/E250;1;X3Y11/Q5;;1;X3Y11/E250;X3Y11/E250/Q5;1;X5Y11/X08;X5Y11/X08/E252;1;X5Y11/D1;X5Y11/D1/X08;1",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:9.18-9.25"
+          }
+        },
+        "counter_DFFR_Q_D": {
+          "hide_name": 0,
+          "bits": [ 7704 ] ,
+          "attributes": {
+            "ROUTING": "X3Y11/F5;;1;X3Y11/XD5;X3Y11/XD5/F5;1"
+          }
+        },
+        "clk_IBUF_I_O": {
+          "hide_name": 0,
+          "bits": [ 7701 ] ,
+          "attributes": {
+            "ROUTING": "X2Y14/CLK0;X2Y14/CLK0/GB00;5;X3Y14/GB00;X3Y14/GBO0/GT00;5;X1Y14/CLK0;X1Y14/CLK0/GB00;5;X1Y13/CLK0;X1Y13/CLK0/GB00;5;X2Y13/CLK0;X2Y13/CLK0/GB00;5;X2Y13/CLK1;X2Y13/CLK1/GB00;5;X2Y12/CLK0;X2Y12/CLK0/GB00;5;X4Y13/GB00;X3Y13/GBO0/GT00;5;X2Y13/CLK2;X2Y13/CLK2/GB00;5;X2Y11/CLK1;X2Y11/CLK1/GB00;5;X1Y10/CLK2;X1Y10/CLK2/GB00;5;X2Y11/CLK2;X2Y11/CLK2/GB00;5;X2Y12/CLK2;X2Y12/CLK2/GB00;5;X3Y10/CLK0;X3Y10/CLK0/GB00;5;X4Y10/CLK1;X4Y10/CLK1/GB00;5;X4Y11/CLK0;X4Y11/CLK0/GB00;5;X3Y11/CLK1;X3Y11/CLK1/GB00;5;X4Y11/CLK1;X4Y11/CLK1/GB00;5;X4Y12/CLK0;X4Y12/CLK0/GB00;5;X4Y10/CLK2;X4Y10/CLK2/GB00;5;X2Y10/GB00;X3Y10/GBO0/GT00;5;X1Y10/CLK0;X1Y10/CLK0/GB00;5;X1Y11/CLK1;X1Y11/CLK1/GB00;5;X1Y11/CLK2;X1Y11/CLK2/GB00;5;X2Y11/CLK0;X2Y11/CLK0/GB00;5;X4Y12/GB00;X3Y12/GBO0/GT00;5;X2Y12/CLK1;X2Y12/CLK1/GB00;5;X3Y19/SPINE16;X27Y9/SPINE16/PCLKR1;5;X3Y15/GT00;X3Y19/GT00/SPINE16;5;X3Y11/GBO0;X3Y11/GBO0/GT00;5;X3Y11/CLK2;X3Y11/CLK2/GB00;5;X46Y16/F6;;5"
+          }
+        },
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 7694 ] ,
+          "attributes": {
+            "ROUTING": " ",
+            "src": "c:\\Code\\fpga-toolkit\\test\\hello.v:2.16-2.19"
+          }
+        }
+      }
+    }
+  }
+}

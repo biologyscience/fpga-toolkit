@@ -10,7 +10,7 @@ module train(
     reg [5:0] led_reg = {5{0}};
     reg [3:0] index = 0;
 
-    assign led = ~led_reg;    
+    assign led = ~led_reg;
 
     always @ (posedge clk) begin
         if (counter == COUNTER_MAX) begin

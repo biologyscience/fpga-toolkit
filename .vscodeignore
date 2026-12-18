@@ -1,6 +1,5 @@
 .git/**
-.vscode/**
-media/**
+example/**
 node_modules/**
 react/**
 src/**

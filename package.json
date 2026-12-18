@@ -6,7 +6,7 @@
   "publisher": "biologyscience",
   "license": "MIT",
   "repository": {
-    "url": "https://github.com/biologyscience/qmd2pdf"
+    "url": "https://github.com/biologyscience/fpga-toolkit"
   },
   "engines": {
     "vscode": "^1.85.0"
@@ -22,9 +22,19 @@
     "commands": [
       {
         "command": "fpgaToolkit.openDashboard",
-        "title": "FPGA Toolkit: Open Dashboard"
+        "title": "FPGA Toolkit: Open Dashboard",
+        "icon": "$(circuit-board)"
       }
     ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "fpgaToolkit.openDashboard",
+          "when": "resourceExtname == .v || resourceExtname == .cst",
+          "group": "navigation"
+        }
+      ]
+    },
     "configuration": {
       "title": "FPGA Toolkit",
       "properties": {

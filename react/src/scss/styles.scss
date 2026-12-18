@@ -20,43 +20,6 @@
     }
 }
 
-#titlebar
-{
-    font-size: calc(var(--titlebarHeight) * .6);
-    height: var(--titlebarHeight);
-    width: 100vw;
-    background-color: var(--dark10);
-    grid-template-columns: auto repeat(2, 2em);
-    
-    span
-    {
-        -webkit-app-region: drag;
-        align-self: center;
-        padding-left: .5em;
-    }
-    
-    button
-    {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background-color 200ms ease;
-
-        svg
-        {
-            max-height: calc(var(--titlebarHeight) * .8);
-            pointer-events: none;
-            fill: white;
-        }
-
-        &:hover { background-color: var(--dark20); }
-
-        &.minimize:hover svg { fill: var(--accentOrange1); }
-        &.maximize:hover svg { fill: var(--accentGreen2); }
-        &.close:hover svg { fill: var(--accentRed3); }
-    }
-}
-
 body
 {
     font-size: 10px;
@@ -252,11 +215,29 @@ input
         }
     }
 
+    .exec
+    {
+        justify-content: center;
+        gap: 1em;
+
+        button
+        {
+            font-size: 1em;
+            padding: .5em 1em;
+            border: .15em solid var(--accent);
+            border-radius: .25em;
+            transition: background-color 150ms ease;
+
+            &:hover { background-color: var(--dark40); }
+        }
+    }
+
     .options
     {
         font-size: 1.25em;
         justify-content: right;
         gap: 1.75em;
+        margin-top: .5em;
 
         .option
         {
@@ -272,23 +253,6 @@ input
 
                 &:hover { background-color: var(--dark40); }
             }
-        }
-    }
-
-    .exec
-    {
-        justify-content: center;
-        gap: 1em;
-
-        button
-        {
-            font-size: 1em;
-            padding: .5em 1em;
-            border: .15em solid var(--accent);
-            border-radius: .25em;
-            transition: background-color 150ms ease;
-
-            &:hover { background-color: var(--dark40); }
         }
     }
 
@@ -315,6 +279,7 @@ input
                 font-size: .9em;
                 user-select: text;
                 font-family: 'Consolas';
+                white-space: pre-wrap;
             }
         }
     }
@@ -322,6 +287,7 @@ input
     .footnote
     {
         justify-content: space-between;
+        align-items: center;
         
         span
         {
@@ -334,5 +300,9 @@ input
                 text-decoration: underline;
             }
         }
+
+        span:first-child { text-align: left; }
+        span.board-info { flex: 1; text-align: center; }
+        span:last-child { text-align: right; }
     }
 }
