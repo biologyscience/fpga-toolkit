@@ -473,11 +473,10 @@ class Dashboard implements vscode.Disposable {
 
     const outputFolder = path.join(this.projectFolder, 'build');
     if (setting === 'softResetCommand') {
-      return this.writeBatchScript(outputFolder, [
+      return [
         `call ${this.quoteCmdPath(environmentScript)}`,
-        'if errorlevel 1 exit /b %errorlevel%',
         'openFPGALoader -b tangnano9k --reset'
-      ]);
+      ].join(' && ');
     }
 
     await fs.mkdir(outputFolder, { recursive: true });
@@ -492,24 +491,17 @@ class Dashboard implements vscode.Disposable {
     }
     const commands = [
       `call ${this.quoteCmdPath(environmentScript)}`,
-      'if errorlevel 1 exit /b %errorlevel%',
-      'if not exist "build" mkdir "build"',
-      'if errorlevel 1 exit /b %errorlevel%',
       `yosys -p "synth_gowin -json build/synth.json" ${this.quoteCmdPath(sourceFile)}`,
-      'if errorlevel 1 exit /b %errorlevel%',
       `nextpnr-himbaechel --write build/pnr.json --device GW1NR-LV9QN88PC6/I5 --json build/synth.json --vopt ${this.quoteCmdPath(`cst=${constraints}`)} --vopt family=GW1N-9C`,
-      'if errorlevel 1 exit /b %errorlevel%',
-      'gowin_pack -d GW1N-9C -o build/stream.fs build/pnr.json',
-      'if errorlevel 1 exit /b %errorlevel%'
+      'gowin_pack -d GW1N-9C -o build/stream.fs build/pnr.json'
     ];
 
     if (setting === 'buildAndUploadCommand') {
       const flash = this.flashEnabled ? '--write-flash ' : '';
       commands.push(`openFPGALoader -b tangnano9k ${flash}build/stream.fs`);
-      commands.push('if errorlevel 1 exit /b %errorlevel%');
     }
 
-    return this.writeBatchScript(outputFolder, commands);
+    return commands.join(' && ');
   }
 
   private getChosenSourceFile(state: DashboardState): string | undefined {
@@ -529,15 +521,8 @@ class Dashboard implements vscode.Disposable {
     return process.platform === 'win32' ? resolved.toLowerCase() : resolved;
   }
 
-  private async writeBatchScript(folder: string, commands: string[]): Promise<string> {
-    await fs.mkdir(folder, { recursive: true });
-    const scriptPath = path.join(folder, 'fpga-toolkit.cmd');
-    await fs.writeFile(scriptPath, `@echo off\r\n${commands.join('\r\n')}\r\n`, 'utf8');
-    return `call ${this.quoteCmdPath(scriptPath)}`;
-  }
-
   private quoteCmdPath(value: string): string {
-    return `"${value.replace(/%/g, '%%')}"`;
+    return `"${value}"`;
   }
 
   private async getCurrentState(): Promise<DashboardState> {
