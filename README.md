@@ -1,25 +1,58 @@
-# FPGA Toolkit
+<h1 align="center">FPGA Toolkit</h1>
 
-FPGA Toolkit is a VS Code dashboard for a Sipeed Tang Nano 9K FPGA project. It provides folder selection, Verilog and constraint file discovery, optional file watching, build actions, and a log panel.
+<p align="center">
+  <img src="./media/icon.png" alt="FPGA Toolkit extension icon" width="128">
+</p>
 
-## Run the extension
+<p align="center">
+A simple VS Code ext to automate the build process of generating a bitstream from a verilog file.
+</p>
 
-1. Open this folder in VS Code.
-2. Run `npm install`.
-3. Press **F5** to launch the Extension Development Host.
-4. Open a `.v` or `.cst` file and click the FPGA Toolkit icon in the editor title bar, or run **FPGA Toolkit: Open Dashboard** from the Command Palette.
-5. Select the OSS CAD Suite folder. The project is inferred from a directory containing both a `.v` and a `.cst` file.
+<p align="center">
+  <img src="./media/app-preview.png" alt="FPGA Toolkit dashboard in VS Code" width="420">
+</p>
 
-The React UI is built into the extension webview during `npm run compile`. There is one dashboard per VS Code window; opening it from another `.v` or `.cst` reuses the dashboard and updates its selected project files. The OSS CAD Suite folder and **Flash**/**Watch Files** toggle choices persist across dashboard closures in that VS Code window. One hidden command shell is reused for its button actions, and stdout/stderr stream into the dashboard log without opening a terminal window. **Watch Files** triggers **Build & Upload** whenever the chosen Verilog or constraints file is saved.
+## Requirements
 
-## Build and upload
+- A [Tang Nano 9K](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html) dev board.
+- Connect it to your machine and install its driver using [Zadig](https://zadig.akeo.ie/) on **JTAG Interface 0**.
+- [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/) build tool.
+- Error free verilog (.v) and constraint (.cst) files. *(use [example files](example) if you don't have one)*
 
-The extension uses the OSS CAD Suite folder selected in the UI and runs its `environment.bat`, `yosys`, `nextpnr-himbaechel`, and `gowin_pack` tools. The active `.v` or `.cst` file is used when available; otherwise the first matching file is chosen. Build runs `yosys -p "synth_gowin -json build/synth.json" <source>`, `nextpnr-himbaechel` to produce `build/pnr.json`, then `gowin_pack` to produce `build/stream.fs`.
+## Install the extension
 
-Build files are written to `build/` inside the project folder. **Build & Upload** runs the build and then `openFPGALoader -b tangnano9k build/stream.fs`; with **Flash** enabled, `--write-flash` is added to that upload command. **Soft Reset** runs `openFPGALoader -b tangnano9k --reset`.
+Grab the `.vsix` file from the [latest release](https://github.com/biologyscience/fpga-toolkit/releases/latest)
+
+Then in VS Code, open the Extensions view, select **...** > **Install from VSIX...**, and choose the generated `fpga-toolkit-*.vsix` file.
+
+<!-- ## Example
+
+Try the sample project files: [Verilog source](example/verilog.v) and [constraints](example/constraint.cst). -->
+
+## Use
+
+Open a `.v` or `.cst` file and select the FPGA Toolkit circuit-board icon in the editor title (top righ-), or run **FPGA Toolkit: Launch GUI** from the Command Palette. The dashboard opens beside the file. Opening it from another `.v` or `.cst` reuses the dashboard and updates the selected files.
+
+Choose the folder containing the OSS CAD Suite `environment.bat` using the folder button. The extension remembers this path, as well as the **Flash** and **Watch Files** options, in the current VS Code workspace.
+
+- **Build** synthesizes the chosen Verilog source with Yosys, runs place-and-route with nextpnr-himbaechel, then packs the bitstream with gowin_pack.
+- **Build & Upload** performs those build steps and programs the Tang Nano 9K with openFPGALoader. When **Flash** is enabled, the bitstream is written to flash.
+- **Soft Reset** runs openFPGALoader with the board reset option.
+- **Watch Files** automatically runs Build & Upload when the selected `.v` source or `.cst` constraints file is saved.
+
+Build outputs are written to the project’s `build/` directory. Command output is streamed into the dashboard logs, grouped by phase. Expand or collapse a phase header to show or hide its output.
+
+> [FAQ](media/FAQ.md)
+---
 
 ## Custom commands
 
-The built-in commands work without configuration. To override them, set `fpgaToolkit.buildCommand`, `fpgaToolkit.buildAndUploadCommand`, or `fpgaToolkit.softResetCommand` in Settings. Templates support `${projectFolder}`, `${ossCadSuiteFolder}`, `${sourceFile}`, `${constraintFile}`, and `${flash}`; `${flash}` expands to `--write-flash` when enabled.
+The built-in commands work without configuration. To override them, set `fpgaToolkit.buildCommand`, `fpgaToolkit.buildAndUploadCommand`, or `fpgaToolkit.softResetCommand` in VS Code Settings. Templates support `${projectFolder}`, `${ossCadSuiteFolder}`, `${sourceFile}`, `${constraintFile}`, and `${flash}`; `${flash}` expands to `--write-flash` when enabled.
 
-To create an installable extension package, run `npm run package`.
+## Development
+
+Run `npm install` and `npm run compile`, then press **F5** to launch an Extension Development Host. The React dashboard is maintained in `react/` and bundled into the extension during compilation.
+
+To create a local installable package, run `npm run package` and install the generated `.vsix` using **Install from VSIX...** in VS Code.
+
+> ###### Vibed with copilot

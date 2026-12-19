@@ -11,6 +11,20 @@ import './scss/styles.scss';
 const vscode = acquireVsCodeApi();
 const nonce = document.querySelector('meta[name="csp-nonce"]').content;
 const emotionCache = createCache({ key: 'fpga', nonce });
+// const stepLabels = {
+//     synth: 'SYNTHESIS / YOSYS',
+//     pnr: 'PLACE & ROUTE / NEXTPNR',
+//     bitstream: 'BITSTREAM / GOWIN_PACK',
+//     upload: 'UPLOAD / OPENFPGALOADER',
+//     reset: 'SOFT RESET / OPENFPGALOADER'
+// };
+const stepLabels = {
+    synth: ['SYNTHESIS', 'yosys'],
+    pnr: ['PLACE & ROUTE', 'nextpnr-himbaechel'],
+    bitstream: ['BITSTREAM', 'gowin_pack'],
+    upload: ['UPLOAD', 'openFPGALoader'],
+    reset: ['SOFT RESET', 'openFPGALoader']
+};
 
 function ROW({ className, children, ...rest }) {
     return (
@@ -58,7 +72,67 @@ function Main() {
                 setFlash(Boolean(state.flashEnabled));
                 setWatch(Boolean(state.watchFilesEnabled));
             } else if (message.type === 'log') {
-                setLogs((current) => [...current, message.text]);
+                const stream = /\b(error|failed|fatal)\b/i.test(message.text) ? 'error' :
+                    /\bwarning\b/i.test(message.text) ? 'warning' : message.stream || 'output';
+                const line = {
+                    kind: 'line',
+                    text: message.text,
+                    stream,
+                    stage: message.stage
+                };
+                setLogs((current) => {
+                    if (message.stage) {
+                        for (let cursor = current.length - 1; cursor >= 0; cursor -= 1) {
+                            const entry = current[cursor];
+                            if (
+                                entry.kind === 'step' &&
+                                entry.stage === message.stage &&
+                                entry.phase === 'running'
+                            ) {
+                                const next = [...current];
+                                next[cursor] = { ...entry, entries: [...entry.entries, line] };
+                                return next;
+                            }
+                        }
+                    }
+                    return [...current, line];
+                });
+            } else if (message.type === 'step') {
+                setLogs((current) => {
+                    if (message.phase === 'running') {
+                        return [...current, {
+                            kind: 'step',
+                            stage: message.stage,
+                            phase: 'running',
+                            expanded: false,
+                            entries: []
+                        }];
+                    }
+                    let index = -1;
+                    for (let cursor = current.length - 1; cursor >= 0; cursor -= 1) {
+                        const entry = current[cursor];
+                        if (
+                            entry.kind === 'step' &&
+                            entry.stage === message.stage &&
+                            entry.phase === 'running'
+                        ) {
+                            index = cursor;
+                            break;
+                        }
+                    }
+                    if (index < 0) {
+                        return [...current, {
+                            kind: 'step',
+                            stage: message.stage,
+                            phase: message.phase,
+                            expanded: false,
+                            entries: []
+                        }];
+                    }
+                    const next = [...current];
+                    next[index] = { ...next[index], phase: message.phase };
+                    return next;
+                });
             } else if (message.type === 'fileChange' && watchRef.current) {
                 setLoader(true);
                 vscode.postMessage({ type: 'buildAndUpload' });
@@ -68,6 +142,7 @@ function Main() {
                 setLoader(false);
             }
         };
+    
         window.addEventListener('message', handleMessage);
         vscode.postMessage({ type: 'ready', flash, watch });
         return () => window.removeEventListener('message', handleMessage);
@@ -76,6 +151,14 @@ function Main() {
     const startAction = (type) => {
         setLoader(true);
         vscode.postMessage({ type });
+    };
+
+    const toggleStep = (index) => {
+        setLogs((current) => current.map((entry, entryIndex) =>
+            entryIndex === index && entry.kind === 'step'
+                ? { ...entry, expanded: !entry.expanded }
+                : entry
+        ));
     };
 
     return (
@@ -88,12 +171,14 @@ function Main() {
             <ROW className={'files'}>
                 <COL className={`type ${verilogFile?.length > 0 ? 'green' : 'red'}`}>
                     <span className='format'>.v</span>
+                    {/* <span className='overflowPrevent'>file.v</span> */}
                     <span className='overflowPrevent'>{verilogFile}</span>
                 </COL>
-                <div className={`loader ${loader ? 'show' : null}`}/>
+                {/* <div className={`loader ${loader ? 'show' : null}`}/> */}
                 <COL className={`type ${cstFile?.length > 0 ? 'green' : 'red'}`}>
                     <span className='format'>.cst</span>
                     <span className='overflowPrevent'>{cstFile}</span>
+                    {/* <span className='overflowPrevent'>file.cst</span> */}
                 </COL>
             </ROW>
             <ROW className={'exec'}>
@@ -123,7 +208,45 @@ function Main() {
             <COL className={'logs'}>
                 {/* <span className='title'>Logs</span> */}
                 <COL ref={logsWrapper} className={'wrapper'}>
-                    {logs.map((x, i) => <span key={i}>{x}</span>)}
+                    {logs.map((entry, i) => entry.kind === 'step'
+                        ? <div key={i} className='log-group'>
+                            <button
+                                type='button'
+                                className={`log-step ${entry.phase} ${entry.expanded ? 'expanded' : 'collapsed'}`}
+                                aria-expanded={entry.expanded}
+                                aria-label={`${entry.expanded ? 'Collapse' : 'Expand'} ${stepLabels[entry.stage][0] || entry.stage} log`}
+                                onClick={() => toggleStep(i)}
+                            >
+                                {/* <span>{stepLabels[entry.stage] || entry.stage}</span> */}
+                                <ROW style={{gap: '.3em', alignItems: 'baseline'}}>
+                                    <span>{stepLabels[entry.stage][0]}</span>
+                                    |
+                                    <span style={{fontFamily: 'Consolas', fontSize: '.85em'}}>{stepLabels[entry.stage][1]}</span>
+                                </ROW>
+                                <span className='log-step-status'>
+                                    {entry.phase === 'running' ? 'RUNNING' :
+                                        entry.phase === 'done' ? 'DONE' : 'FAILED'}
+                                </span>
+                                {entry.phase === 'running' &&
+                                    <span className='log-step-spinner' aria-hidden='true'/>}
+                                <span className='log-step-chevron'/>
+                            </button>
+                            {entry.expanded && <div className='log-step-output'>
+                                {entry.entries.map((line, lineIndex) =>
+                                    <span
+                                        key={lineIndex}
+                                        className={`log-line ${line.stream}`}
+                                        data-stage={line.stage || undefined}
+                                    >{line.text}</span>
+                                )}
+                            </div>}
+                        </div>
+                        : <span
+                            key={i}
+                            className={`log-line ${entry.stream}`}
+                            data-stage={entry.stage || undefined}
+                        >{entry.text}</span>
+                    )}
                 </COL>
             </COL>
             <ROW className={'footnote'}>

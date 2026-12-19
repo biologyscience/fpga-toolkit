@@ -1,10 +1,11 @@
 {
   "name": "fpga-toolkit",
   "displayName": "FPGA Toolkit",
-  "description": "A Sipeed Tang Nano 9K workflow dashboard for VS Code.",
+  "description": "A simple VS Code ext to automate the build process of generating a bitstream from a verilog file",
   "version": "2.0.0",
   "publisher": "biologyscience",
   "license": "MIT",
+  "icon": "media/icon.png",
   "repository": {
     "url": "https://github.com/biologyscience/fpga-toolkit"
   },
@@ -13,9 +14,6 @@
   },
   "categories": [
     "Other"
-  ],
-  "activationEvents": [
-    "onCommand:fpgaToolkit.openDashboard"
   ],
   "main": "./out/extension.js",
   "contributes": {

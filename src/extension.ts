@@ -70,6 +70,7 @@ class Dashboard implements vscode.Disposable {
   private panelDisposed = false;
   private disposed = false;
   private projectUpdateId = 0;
+  private activeStep: string | undefined;
   private activeProcess: ChildProcessWithoutNullStreams | undefined;
   private commandProcessReady: Promise<ChildProcessWithoutNullStreams> | undefined;
   private pendingCommand:
@@ -310,12 +311,13 @@ class Dashboard implements vscode.Disposable {
 
       void this.postMessage({
         type: 'log',
-        text: `Saved: ${path.basename(document.uri.fsPath)}`
+        text: `Saved: ${path.basename(document.uri.fsPath)}`,
+        stream: 'info'
       });
       void this.postMessage({ type: 'fileChange' });
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
-      await this.postMessage({ type: 'log', text: `Watch Files failed: ${detail}` });
+      // await this.postMessage({ type: 'log', text: `Watch Files failed: ${detail}`, stream: 'error' });
       void vscode.window.showErrorMessage(`Watch Files failed: ${detail}`);
     }
   }
@@ -332,7 +334,7 @@ class Dashboard implements vscode.Disposable {
       .catch(error => {
         const detail = error instanceof Error ? error.message : String(error);
         if (!this.panelDisposed) {
-          void this.postMessage({ type: 'log', text: `${label} failed: ${detail}` });
+          // void this.postMessage({ type: 'log', text: `${label} failed: ${detail}`, stream: 'error' });
           void vscode.window.showErrorMessage(`${label} failed: ${detail}`);
         }
       });
@@ -363,19 +365,23 @@ class Dashboard implements vscode.Disposable {
         ? this.expandCommand(template, state)
         : await this.createDefaultCommand(setting, state);
       await this.postMessage({ type: 'startProcess' });
-      await this.postMessage({ type: 'log', text: `Started ${label} in ${this.projectFolder}` });
+      this.activeStep = undefined;
       const exitCode = await this.executeCommand(command);
       if (exitCode !== 0) {
+        if (this.activeStep) {
+          await this.postMessage({ type: 'step', stage: this.activeStep, phase: 'failed' });
+          this.activeStep = undefined;
+        }
         throw new Error(`Command exited with code ${exitCode}.`);
       }
-      await this.postMessage({ type: 'log', text: `Process exited with code ${exitCode}` });
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
       if (!this.panelDisposed) {
-        await this.postMessage({ type: 'log', text: `${label} failed: ${detail}` });
+        // await this.postMessage({ type: 'log', text: `${label} failed: ${detail}`, stream: 'error' });
         void vscode.window.showErrorMessage(`${label} failed: ${detail}`);
       }
     } finally {
+      this.activeStep = undefined;
       await this.postMessage({ type: 'endProcess' });
     }
   }
@@ -438,10 +444,10 @@ class Dashboard implements vscode.Disposable {
         pending.resolve(Number.isFinite(exitCode) ? exitCode : 1);
         return;
       }
-      void this.postMessage({ type: 'log', text: line });
+      this.postCommandOutput(line, 'stdout');
     });
     stderr.on('line', line => {
-      void this.postMessage({ type: 'log', text: line });
+      this.postCommandOutput(line, 'stderr');
     });
 
     child.once('error', error => {
@@ -472,6 +478,27 @@ class Dashboard implements vscode.Disposable {
     return startup;
   }
 
+  private postCommandOutput(line: string, stream: 'stdout' | 'stderr'): void {
+    const marker = line.trim().match(/^__FPGA_TOOLKIT_STEP__:([a-z-]+):(start|done)$/);
+    if (marker) {
+      const [, stage, phase] = marker;
+      this.activeStep = phase === 'start' ? stage : undefined;
+      void this.postMessage({
+        type: 'step',
+        stage,
+        phase: phase === 'start' ? 'running' : 'done'
+      });
+      return;
+    }
+
+    void this.postMessage({
+      type: 'log',
+      text: line,
+      stream,
+      stage: this.activeStep
+    });
+  }
+
   private async createDefaultCommand(setting: string, state: DashboardState): Promise<string> {
     const environmentScript = path.join(this.ossCadSuiteFolder, 'environment.bat');
     if (!this.ossCadSuiteFolder || !existsSync(environmentScript)) {
@@ -482,7 +509,7 @@ class Dashboard implements vscode.Disposable {
     if (setting === 'softResetCommand') {
       return [
         `call ${this.quoteCmdPath(environmentScript)}`,
-        'openFPGALoader -b tangnano9k --reset'
+        this.withStep('reset', 'openFPGALoader -b tangnano9k --reset')
       ].join(' && ');
     }
 
@@ -498,17 +525,25 @@ class Dashboard implements vscode.Disposable {
     }
     const commands = [
       `call ${this.quoteCmdPath(environmentScript)}`,
-      `yosys -p "synth_gowin -json build/synth.json" ${this.quoteCmdPath(sourceFile)}`,
-      `nextpnr-himbaechel --write build/pnr.json --device GW1NR-LV9QN88PC6/I5 --json build/synth.json --vopt ${this.quoteCmdPath(`cst=${constraints}`)} --vopt family=GW1N-9C`,
-      'gowin_pack -d GW1N-9C -o build/stream.fs build/pnr.json'
+      this.withStep('synth', `yosys -p "synth_gowin -json build/synth.json" ${this.quoteCmdPath(sourceFile)}`),
+      this.withStep('pnr', `nextpnr-himbaechel --write build/pnr.json --device GW1NR-LV9QN88PC6/I5 --json build/synth.json --vopt ${this.quoteCmdPath(`cst=${constraints}`)} --vopt family=GW1N-9C`),
+      this.withStep('bitstream', 'gowin_pack -d GW1N-9C -o build/stream.fs build/pnr.json')
     ];
 
     if (setting === 'buildAndUploadCommand') {
       const flash = this.flashEnabled ? '--write-flash ' : '';
-      commands.push(`openFPGALoader -b tangnano9k ${flash}build/stream.fs`);
+      commands.push(this.withStep('upload', `openFPGALoader -b tangnano9k ${flash}build/stream.fs`));
     }
 
     return commands.join(' && ');
+  }
+
+  private withStep(stage: string, command: string): string {
+    return [
+      `echo __FPGA_TOOLKIT_STEP__:${stage}:start`,
+      command,
+      `echo __FPGA_TOOLKIT_STEP__:${stage}:done`
+    ].join(' && ');
   }
 
   private getChosenSourceFile(state: DashboardState): string | undefined {

@@ -274,14 +274,112 @@ input
             border-radius: .5em;
             padding: 1em;
             flex-grow: 1;
-            gap: 1em;
+            gap: .3em;
 
-            span
+            .log-line
             {
                 font-size: .9em;
                 user-select: text;
                 font-family: 'Consolas';
                 white-space: pre-wrap;
+                line-height: 1.35;
+                display: block;
+                color: var(--accentYellow2);
+            }
+
+            .log-group
+            {
+                display: flex;
+                flex-direction: column;
+                gap: .3em;
+
+                & + .log-group { margin-top: .45em; }
+            }
+
+            .log-step
+            {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                gap: .75em;
+                margin-top: .5em;
+                padding: .5em .7em;
+                border-left: .3em solid var(--accentBlue4);
+                border-bottom: 1px solid var(--dark40);
+                background-color: var(--dark15);
+                color: var(--accentLightBlue1);
+                text-align: left;
+                cursor: pointer;
+                font-family: 'Consolas';
+                font-size: .95em;
+                font-weight: bold;
+                letter-spacing: .04em;
+
+                &:focus { visibility: visible; }
+                &:focus-visible { outline: 1px solid currentColor; }
+
+                &.done
+                {
+                    border-left-color: var(--accentGreen1);
+                    color: var(--accentGreen1);
+                }
+
+                &.failed
+                {
+                    border-left-color: var(--accentRed1);
+                    color: var(--accentRed1);
+                }
+
+                .log-step-status
+                {
+                    margin-left: auto;
+                    font-size: .8em;
+                    opacity: .8;
+                }
+
+                .log-step-spinner
+                {
+                    width: .8em;
+                    height: .8em;
+                    flex: 0 0 .8em;
+                    border: .14em solid var(--dark60);
+                    border-top-color: currentColor;
+                    border-radius: 50%;
+                    animation: logStepSpin 800ms linear infinite;
+                }
+
+                .log-step-chevron
+                {
+                    width: .55em;
+                    height: .55em;
+                    margin: 0 .15em .2em .2em;
+                    border-right: .15em solid currentColor;
+                    border-bottom: .15em solid currentColor;
+                    transform: rotate(45deg);
+                    transition: transform 120ms ease;
+                }
+
+                &.collapsed .log-step-chevron
+                {
+                    margin-bottom: 0;
+                    transform: rotate(-45deg);
+                }
+            }
+
+            @keyframes logStepSpin
+            {
+                to { transform: rotate(360deg); }
+            }
+
+            .log-step-output
+            {
+                display: flex;
+                flex-direction: column;
+                gap: .3em;
+                margin-left: .3em;
+                padding: .35em 0 .45em .8em;
+                border-left: 1px solid var(--dark40);
             }
         }
     }
