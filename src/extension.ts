@@ -65,8 +65,8 @@ class Dashboard implements vscode.Disposable {
   private ossCadSuiteFolder: string;
   private preferredSourceFile: string;
   private preferredConstraintFile: string;
-  private flashEnabled = false;
-  private watchFilesEnabled = false;
+  private flashEnabled: boolean;
+  private watchFilesEnabled: boolean;
   private panelDisposed = false;
   private disposed = false;
   private projectUpdateId = 0;
@@ -89,13 +89,19 @@ class Dashboard implements vscode.Disposable {
     this.ossCadSuiteFolder =
       context.workspaceState.get<string>('ossCadSuiteFolder') ??
       config.get<string>('ossCadSuitePath', '');
+    this.flashEnabled = context.workspaceState.get<boolean>('flashEnabled') ?? false;
+    this.watchFilesEnabled = context.workspaceState.get<boolean>('watchFilesEnabled') ?? false;
     this.preferredSourceFile = '';
     this.preferredConstraintFile = '';
 
     panel.webview.html = this.getHtml();
     this.disposables.push(
       panel.webview.onDidReceiveMessage((message: WebviewMessage) => {
-        void this.handleMessage(message);
+        void this.handleMessage(message).catch(error => {
+          const detail = error instanceof Error ? error.message : String(error);
+          void this.postMessage({ type: 'log', text: `${message.type} failed: ${detail}` });
+          void vscode.window.showErrorMessage(`FPGA Toolkit failed: ${detail}`);
+        });
       }),
       panel.onDidDispose(() => {
         this.panelDisposed = true;
@@ -134,8 +140,7 @@ class Dashboard implements vscode.Disposable {
   private async handleMessage(message: WebviewMessage): Promise<void> {
     switch (message.type) {
       case 'ready':
-        this.flashEnabled = Boolean(message.flash);
-        this.setWatching(Boolean(message.watch));
+        this.setWatching(this.watchFilesEnabled);
         await this.refreshFiles();
         break;
       case 'browseOss':
@@ -143,9 +148,11 @@ class Dashboard implements vscode.Disposable {
         break;
       case 'watchFiles':
         this.setWatching(Boolean(message.enabled));
+        await this.context.workspaceState.update('watchFilesEnabled', this.watchFilesEnabled);
         break;
       case 'flash':
         this.flashEnabled = Boolean(message.enabled);
+        await this.context.workspaceState.update('flashEnabled', this.flashEnabled);
         break;
       case 'softReset':
         this.queueConfiguredCommand('softResetCommand', 'Soft Reset');

@@ -73,14 +73,6 @@ function Main() {
         return () => window.removeEventListener('message', handleMessage);
     }, []);
 
-    useEffect(() => {
-        vscode.postMessage({ type: 'flash', enabled: flash });
-    }, [flash]);
-
-    useEffect(() => {
-        vscode.postMessage({ type: 'watchFiles', enabled: watch });
-    }, [watch]);
-
     const startAction = (type) => {
         setLoader(true);
         vscode.postMessage({ type });
@@ -111,11 +103,17 @@ function Main() {
             </ROW>
             <ROW className={'options'}>
                 <ROW className={'option'}>
-                    <input type='checkbox' checked={flash} onChange={({target}) => setFlash(target.checked)}/>
+                    <input type='checkbox' checked={flash} onChange={({target}) => {
+                        setFlash(target.checked);
+                        vscode.postMessage({ type: 'flash', enabled: target.checked });
+                    }}/>
                     <span>Flash</span>
                 </ROW>
                 <ROW className={'option'}>
-                    <input type='checkbox' checked={watch} onChange={({target}) => setWatch(target.checked)}/>
+                    <input type='checkbox' checked={watch} onChange={({target}) => {
+                        setWatch(target.checked);
+                        vscode.postMessage({ type: 'watchFiles', enabled: target.checked });
+                    }}/>
                     <span>Watch Files</span>
                 </ROW>
                 <ROW className={'option'}>
