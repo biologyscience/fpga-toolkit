@@ -199,8 +199,10 @@ input
     .files
     {
         gap: .5em;
-        margin: 1em 0;
+        margin: .6em 0;
         justify-content: center;
+
+        * { font-family: 'Consolas'; }
         
         .type
         {
@@ -223,8 +225,8 @@ input
         button
         {
             font-size: 1em;
-            padding: .5em 1em;
-            border: .15em solid var(--accent);
+            padding: .25em .75em;
+            border: .1em solid var(--accent);
             border-radius: .25em;
             transition: background-color 150ms ease;
 
@@ -247,7 +249,7 @@ input
             button
             {
                 padding: .25em .5em;
-                border: .2em solid var(--accent);
+                border: .15em solid var(--accent);
                 border-radius: .25em;
                 transition: background-color 150ms ease;
 

@@ -87,12 +87,12 @@ function Main() {
             </ROW>
             <ROW className={'files'}>
                 <COL className={`type ${verilogFile?.length > 0 ? 'green' : 'red'}`}>
-                    <span className='format'>Verilog (.v)</span>
+                    <span className='format'>.v</span>
                     <span className='overflowPrevent'>{verilogFile}</span>
                 </COL>
                 <div className={`loader ${loader ? 'show' : null}`}/>
                 <COL className={`type ${cstFile?.length > 0 ? 'green' : 'red'}`}>
-                    <span className='format'>Constraint (.cst)</span>
+                    <span className='format'>.cst</span>
                     <span className='overflowPrevent'>{cstFile}</span>
                 </COL>
             </ROW>

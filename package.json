@@ -22,7 +22,7 @@
     "commands": [
       {
         "command": "fpgaToolkit.openDashboard",
-        "title": "FPGA Toolkit: Open Dashboard",
+        "title": "FPGA Toolkit: Launch GUI",
         "icon": "$(circuit-board)"
       }
     ],
